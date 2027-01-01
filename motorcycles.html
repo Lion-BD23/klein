@@ -1,89 +1,541 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Motorcycle  | Lion-BD23</title>
-     <link rel="stylesheet" href="style.css" class="">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motorcycles | LION BD23</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .motorcycle-page {
+      width: 92%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 0;
+    }
+
+    .motorcycle-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .motorcycle-heading h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 12px;
+    }
+
+    .motorcycle-heading h1 span {
+      color: #ff7300;
+    }
+
+    .motorcycle-heading p {
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    .price-note {
+      background: #21170f;
+      border: 1px solid #754016;
+      color: #f4c39d;
+      padding: 14px;
+      border-radius: 8px;
+      margin: 25px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .bike-tools {
+      display: grid;
+      grid-template-columns: 1fr 230px 190px;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .bike-tools input,
+    .bike-tools select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #444;
+      border-radius: 7px;
+      background: #171717;
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+
+    .bike-tools input:focus,
+    .bike-tools select:focus {
+      border-color: #ff7300;
+    }
+
+    .bike-count {
+      color: #aaa;
+      margin-bottom: 17px;
+      font-size: 14px;
+    }
+
+    .bike-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .bike-card {
+      background: #171717;
+      border: 1px solid #303030;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: .25s;
+    }
+
+    .bike-card:hover {
+      transform: translateY(-4px);
+      border-color: #ff7300;
+    }
+
+    .bike-photo {
+      height: 175px;
+      background: #222;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .bike-info {
+      padding: 17px;
+    }
+
+    .bike-brand {
+      color: #ff7300;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .bike-info h3 {
+      font-size: 18px;
+      margin: 8px 0 12px;
+    }
+
+    .bike-price {
+      color: #ff7300;
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .bike-price-label {
+      color: #999;
+      font-size: 11px;
+      margin: 3px 0 14px;
+    }
+
+    .bike-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid #333;
+      padding-top: 13px;
+    }
+
+    .bike-spec {
+      color: #aaa;
+      font-size: 12px;
+    }
+
+    .bike-spec strong {
+      display: block;
+      color: white;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .bike-category {
+      display: inline-block;
+      background: #302014;
+      color: #ff9a45;
+      padding: 5px 9px;
+      border-radius: 4px;
+      font-size: 11px;
+      margin-top: 13px;
+    }
+
+    .bike-btn {
+      display: block;
+      text-align: center;
+      background: #ff7300;
+      color: white;
+      padding: 11px;
+      border-radius: 6px;
+      text-decoration: none;
+      margin-top: 16px;
+      font-weight: bold;
+    }
+
+    .bike-btn:hover {
+      background: #db6200;
+    }
+
+    .no-bikes {
+      text-align: center;
+      color: #aaa;
+      padding: 40px;
+      grid-column: 1 / -1;
+    }
+
+    @media(max-width: 900px) {
+      .bike-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .bike-tools {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .bike-tools input {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media(max-width: 550px) {
+      .bike-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bike-tools {
+        grid-template-columns: 1fr;
+      }
+
+      .bike-tools input {
+        grid-column: auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <nav>
-        <div class="logo">
-           <img src="../images/logo.jpg" class="lg"> Lion-BD23
-        </div>
-<ul>
-    <li><a href="index.html" >Home</a></li>
-    <li><a href="motorcycles.html" >Motorcycle</a></li>
-    <li><a href="cars.html" >Cars</a></li>
-    <li>  <a href="electric.html" >Electric</a></li>
-   <li> <a href="shipping.html" >Shipping</a></li>
-    <li><a href="about.html" >About</a></li>
-    <li><a href="contact.html" >Contact</a></li>
-</ul>
-    </nav>
 
-    <section class="hero">
-        <div class="hero-text">
-            <h1> Premium Motorcycles</h1>
-            <p> Browse our collection of sport bikes,scooters,electric motorcycles, and touring bikes imported directly from China.</p>
-            <a href="#" class="btn"> Request a Quote </a>
-
-        </div>
-    </section>
-    
-    </section>
-   <section class="products">
-
-    <h2>Featured Motorcycles</h2>
-    <div class="product-grid">
-        <div class="card">
-            <img src="../images/bike 1.jpg" alt="CFMOTO 450SR">
-            <h3> CFMOTO 450SR</h3>
-            <p>Starting from $31,500</p>
-            <a href="#" class="btn">View Details</a>
-       </div>
-       <div class="card" >
-            <img src="../images/bike 2.jpg" alt="Yamaha R3">
-            <h3>YAMAHA R3</h3>
-            <p>Starting from $28,000</p>
-            <a href="#" class="btn">View Details</a>
-       </div>
-       <div class="card" >
-            <img src="../images/hero-bike.jpg" alt="Honda">
-            <h3>HONDA CB190R</h3>
-            <p>Starting from $16,800</p>
-            <a href="#" class="btn">View Details</a>
-       </div>
-       
+  <nav>
+    <div class="logo">
+      <img src="images/logo.jpg" class="lg" alt="LION BD23 Logo">
+      Lion-BD23
     </div>
-   </section> 
-    <section class="search-section">
-        <h2>Find Your Motorcycle</h2>
-        <div class="search-box">
-          <input type="text" placeholder="Search motorcycle model.....">
-          <select id="typeFilter">
-            <option value="all">All type</option>
-            <option value="sport">Sport Bikes</option>
-            <option value="naked">Naked Bikes</option>
-            <option value="scooter">scooters</option>
-            <option value="electric">electric Bikes</option>
-            <option value="touring">Touring Bikes</option>
-          </select>
-          <select id="brandFilter">
-            <option value="all">All Brands</option>
-            <option value="honda">Honda</option>
-            <option value="yamaha">Yamaha</option>
-            <option value="cfmoto">CFMOTO</option>
-            <option value="kawasaki">Kawasaki</option>
-            <option value="Suzuki">Suzuki</option>
-          </select>
-          <button class="btn"> Search</button>
-        </div>
-    </section>
-    
-    <script src="script.js">
 
-    </script>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="motorcycles.html">Motorcycle</a></li>
+      <li><a href="cars.html">Cars</a></li>
+      <li><a href="electric.html">Electric</a></li>
+      <li><a href="shipping.html">Shipping</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="motorcycle-page">
+
+    <section class="motorcycle-heading">
+      <h1>Premium <span>Motorcycles</span></h1>
+      <p>
+        Explore 100 motorcycle models from Chinese manufacturers.
+        Find your preferred motorcycle and request a quotation from LION BD23.
+      </p>
+    </section>
+
+    <div class="price-note">
+      <strong>Reference prices in USD:</strong>
+      These are illustrative China-side planning prices, not verified current
+      dealer offers. Actual prices depend on model year, version and supplier.
+      Shipping and import charges are not included.
+    </div>
+
+    <div class="bike-tools">
+      <input
+        type="search"
+        id="bikeSearch"
+        placeholder="Search motorcycle or brand..."
+        oninput="filterBikes()"
+      >
+
+      <select id="bikeCategory" onchange="filterBikes()">
+        <option value="All">All Categories</option>
+        <option value="Sport">Sport</option>
+        <option value="Street">Street</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Cruiser">Cruiser</option>
+        <option value="Scooter">Scooter</option>
+        <option value="Commuter">Commuter</option>
+        <option value="Off-road">Off-road</option>
+      </select>
+
+      <select id="bikeBrand" onchange="filterBikes()">
+        <option value="All">All Brands</option>
+      </select>
+    </div>
+
+    <p class="bike-count" id="bikeCount"></p>
+
+    <section class="bike-grid" id="bikeGrid"></section>
+
+  </main>
+
+  <footer>
+    <p>© 2027 LION BD23 Auto Dealership. All Rights Reserved.</p>
+    <p>China to Rwanda | Your Vehicle, Our Priority.</p>
+  </footer>
+
+  <script>
+    // [Brand, Model, Category, Engine CC, Reference Price USD]
+
+    const motorcycles = [
+      // QJMOTOR
+      ["QJMOTOR","SRK 921","Street",921,6800],
+      ["QJMOTOR","SRK 800","Street",799,5200],
+      ["QJMOTOR","SRK 600","Street",600,4500],
+      ["QJMOTOR","SRK 500","Street",500,3900],
+      ["QJMOTOR","SRK 421","Street",421,3500],
+      ["QJMOTOR","SRK 400","Street",400,3200],
+      ["QJMOTOR","SRK 300","Street",300,2600],
+      ["QJMOTOR","SRV 600","Cruiser",600,4700],
+      ["QJMOTOR","SRT 600","Adventure",554,4600],
+      ["QJMOTOR","SRT 450","Adventure",450,3900],
+      ["QJMOTOR","Flash 600","Cruiser",600,4900],
+      ["QJMOTOR","Flash 350","Cruiser",343,3400],
+      ["QJMOTOR","Flash 300","Cruiser",300,2900],
+      ["QJMOTOR","Hong 250","Scooter",250,2100],
+      ["QJMOTOR","Hong 150","Scooter",150,1450],
+
+      // CFMOTO
+      ["CFMOTO","1000MT-X","Adventure",946,8500],
+      ["CFMOTO","800MT","Adventure",799,6900],
+      ["CFMOTO","700MT","Adventure",693,5600],
+      ["CFMOTO","650MT","Adventure",649,4800],
+      ["CFMOTO","450MT","Adventure",449,4200],
+      ["CFMOTO","450SR","Sport",449,3600],
+      ["CFMOTO","450SR-S","Sport",449,4100],
+      ["CFMOTO","675SR-R","Sport",675,5900],
+      ["CFMOTO","500SR","Sport",500,4400],
+      ["CFMOTO","250SR","Sport",249,2500],
+      ["CFMOTO","700CL-X","Street",693,5300],
+      ["CFMOTO","450CL-C","Cruiser",449,3900],
+      ["CFMOTO","250CL-C","Cruiser",249,2600],
+      ["CFMOTO","150NK","Street",149,1600],
+      ["CFMOTO","250NK","Street",249,2200],
+
+      // HAOJUE
+      ["Haojue","DR150S","Street",149,1950],
+      ["Haojue","DL150","Adventure",149,1900],
+      ["Haojue","GZS150","Cruiser",149,2200],
+      ["Haojue","TR300 Plus","Cruiser",298,3300],
+      ["Haojue","UHR150","Scooter",149,1850],
+      ["Haojue","UFR150","Scooter",149,2000],
+      ["Haojue","AFR125","Scooter",124,1250],
+      ["Haojue","USR125","Scooter",124,1150],
+      ["Haojue","HJ150","Commuter",150,1200],
+      ["Haojue","HJ125","Commuter",125,950],
+
+      // VOGE
+      ["VOGE","DS900X","Adventure",895,7900],
+      ["VOGE","DS800X","Adventure",798,6800],
+      ["VOGE","DS625X","Adventure",581,5100],
+      ["VOGE","DS525X","Adventure",494,4400],
+      ["VOGE","DS525","Adventure",494,4200],
+      ["VOGE","450 Rally","Adventure",449,4300],
+      ["VOGE","RR500S","Sport",475,4400],
+      ["VOGE","RR350","Sport",349,3100],
+      ["VOGE","250RR","Sport",248,2300],
+      ["VOGE","300AC","Street",292,2700],
+
+      // BENDA
+      ["BENDA","Dark Flag 950","Cruiser",948,8500],
+      ["BENDA","Napoleon 450","Cruiser",448,3900],
+      ["BENDA","Chinchilla 355","Cruiser",343,2900],
+      ["BENDA","GreyStone 250","Cruiser",249,2300],
+      ["BENDA","LFC 700","Cruiser",680,6500],
+      ["BENDA","Rock 300","Cruiser",300,2700],
+      ["BENDA","Chinchilla 300","Cruiser",300,2600],
+      ["BENDA","BD300","Cruiser",300,2500],
+      ["BENDA","Redstone 500","Cruiser",500,4200],
+      ["BENDA","Dark Flag 500","Cruiser",500,4500],
+
+      // ZONTES
+      ["ZONTES","703F","Adventure",699,6200],
+      ["ZONTES","703RR","Sport",699,6100],
+      ["ZONTES","703T","Adventure",699,6000],
+      ["ZONTES","350T","Adventure",348,3700],
+      ["ZONTES","350E","Scooter",349,3500],
+      ["ZONTES","350D","Scooter",349,3400],
+      ["ZONTES","310T","Adventure",312,3200],
+      ["ZONTES","310X","Street",312,3000],
+      ["ZONTES","150X","Scooter",149,1800],
+      ["ZONTES","150V","Scooter",149,1850],
+
+      // KOVE
+      ["KOVE","800X Pro","Adventure",799,6500],
+      ["KOVE","800X Rally","Adventure",799,6900],
+      ["KOVE","450 Rally","Adventure",449,4400],
+      ["KOVE","450MT","Adventure",449,4100],
+      ["KOVE","450RR","Sport",443,3900],
+      ["KOVE","321RR","Sport",322,2900],
+      ["KOVE","250RR","Sport",250,2300],
+      ["KOVE","500X","Adventure",500,4200],
+      ["KOVE","510X","Adventure",498,4500],
+      ["KOVE","MX250","Off-road",250,2200],
+
+      // CYCLONE AND ZONGSHEN
+      ["CYCLONE","RT450","Scooter",398,4200],
+      ["CYCLONE","RX600","Adventure",550,4700],
+      ["CYCLONE","RA600","Cruiser",550,4500],
+      ["CYCLONE","RE3","Street",350,3300],
+      ["CYCLONE","RX1","Adventure",200,2100],
+      ["ZONGSHEN","RX3","Adventure",250,2500],
+      ["ZONGSHEN","RX4","Adventure",450,3900],
+      ["ZONGSHEN","RZ3","Street",250,2200],
+      ["ZONGSHEN","ZS150","Commuter",150,1100],
+      ["ZONGSHEN","ZS125","Commuter",125,900],
+
+      // LIFAN
+      ["LIFAN","KPT 400","Adventure",400,3200],
+      ["LIFAN","KPT 200","Adventure",200,1900],
+      ["LIFAN","KP350","Street",350,2800],
+      ["LIFAN","KP250","Street",250,2200],
+      ["LIFAN","KPR 200","Sport",200,1800],
+      ["LIFAN","KPR 150","Sport",150,1450],
+      ["LIFAN","V16","Cruiser",250,2100],
+      ["LIFAN","V400","Cruiser",400,3300],
+      ["LIFAN","LF150","Commuter",150,1050],
+      ["LIFAN","LF125","Commuter",125,850],
+
+      // KAYO
+      ["KAYO","K6-R","Off-road",250,2600],
+      ["KAYO","K6","Off-road",250,2400],
+      ["KAYO","T4","Off-road",250,2200],
+      ["KAYO","T2","Off-road",230,1900],
+      ["KAYO","K2","Off-road",150,1500],
+      ["KAYO","K1","Off-road",125,1200],
+      ["KAYO","AU200","Off-road",200,1700],
+      ["KAYO","AU150","Off-road",150,1400],
+      ["KAYO","Fox 70","Off-road",70,650],
+      ["KAYO","Fox 110","Off-road",110,850]
+    ];
+
+    const bikeGrid = document.getElementById("bikeGrid");
+    const bikeCount = document.getElementById("bikeCount");
+    const brandSelect = document.getElementById("bikeBrand");
+
+    // Automatically add all brands to the brand filter.
+    const brands = [...new Set(motorcycles.map(bike => bike[0]))];
+
+    brands.forEach(brand => {
+      const option = document.createElement("option");
+      option.value = brand;
+      option.textContent = brand;
+      brandSelect.appendChild(option);
+    });
+
+    function displayBikes(list) {
+      bikeGrid.innerHTML = "";
+      bikeCount.textContent =
+        "Showing " + list.length + " motorcycles out of " +
+        motorcycles.length;
+
+      if (list.length === 0) {
+        bikeGrid.innerHTML =
+          '<p class="no-bikes">No motorcycles found. Try another search.</p>';
+        return;
+      }
+
+      list.forEach(bike => {
+        const [brand, model, category, cc, price] = bike;
+
+        const card = document.createElement("article");
+        card.className = "bike-card";
+
+        card.innerHTML = `
+          <div class="bike-photo">PHOTO COMING SOON</div>
+
+          <div class="bike-info">
+            <div class="bike-brand">${brand}</div>
+            <h3>${model}</h3>
+
+            <div class="bike-price">
+              $${price.toLocaleString("en-US")}
+            </div>
+            <div class="bike-price-label">Reference price · USD</div>
+
+            <div class="bike-specs">
+              <div class="bike-spec">
+                Engine capacity
+                <strong>${cc} cc</strong>
+              </div>
+
+              <div class="bike-spec">
+                Fuel
+                <strong>Petrol</strong>
+              </div>
+
+              <div class="bike-spec">
+                Engine type
+                <strong>4-stroke (typical)</strong>
+              </div>
+
+              <div class="bike-spec">
+                Transmission
+                <strong>Confirm version</strong>
+              </div>
+            </div>
+
+            <span class="bike-category">${category}</span>
+
+            <a class="bike-btn"
+              href="contact.html?vehicle=${encodeURIComponent(brand + " " + model)}">
+              Request a Quote
+            </a>
+          </div>
+        `;
+
+        bikeGrid.appendChild(card);
+      });
+    }
+
+    function filterBikes() {
+      const search = document
+        .getElementById("bikeSearch")
+        .value.toLowerCase()
+        .trim();
+
+      const category = document.getElementById("bikeCategory").value;
+      const brand = document.getElementById("bikeBrand").value;
+
+      const filtered = motorcycles.filter(bike => {
+        const matchesSearch =
+          bike[0].toLowerCase().includes(search) ||
+          bike[1].toLowerCase().includes(search);
+
+        const matchesCategory =
+          category === "All" || bike[2] === category;
+
+        const matchesBrand =
+          brand === "All" || bike[0] === brand;
+
+        return matchesSearch && matchesCategory && matchesBrand;
+      });
+
+      displayBikes(filtered);
+    }
+
+    function toggleMenu() {
+      document.getElementById("nav-links").classList.toggle("active");
+    }
+
+    displayBikes(motorcycles);
+  </script>
+
 </body>
 </html>
