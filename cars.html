@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Cars | LION BD23 Auto Dealership</title>
-<meta name="description" content="Explore cars and SUVs for African markets, sourced from China by LION BD23 and delivered to Rwanda.">
+<title>Cars | BD23 LION Co Ltd</title>
+<meta name="description" content="Explore cars and SUVs sourced from China by BD23 LION Co Ltd for customers in Rwanda and across Africa.">
 
 <link rel="stylesheet" href="style.css">
 
@@ -236,6 +236,17 @@
   grid-column: 1 / -1;
 }
 
+.featured-section {
+  width: 92%;
+  max-width: 1250px;
+  margin: 35px auto;
+}
+
+.featured-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
 @media(max-width: 900px) {
   .car-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -271,8 +282,8 @@
 <!-- NAVIGATION -->
 <nav>
   <div class="logo">
-    <img src="images/logo.jpg" class="lg" alt="Lion-BD23 Logo">
-    <span>Lion-BD23</span>
+    <img src="images/logo.jpg" class="lg" alt="BD23 LION Co Ltd Logo">
+    <span>BD23 LION Co Ltd</span>
   </div>
 
   <button class="menu-toggle" id="menuToggle"
@@ -298,7 +309,7 @@
     <h1>Premium Cars for Africa</h1>
     <p>
       Discover reliable sedans, SUVs, pickups and modern vehicles
-      sourced from China and delivered safely to Rwanda.
+      sourced from China and delivered to Rwanda.
     </p>
     <a href="contact.html" class="btn">Request a Quote</a>
   </div>
@@ -331,37 +342,13 @@
   </div>
 </section>
 
-<!-- EXISTING FEATURED CARS - PRESERVED -->
-<section class="products">
+<!-- FEATURED CARS -->
+<section class="featured-section">
   <h2>Featured Cars</h2>
-
-  <div class="product-grid">
-
-    <div class="card">
-      <img src="images/car1.jpg" alt="BYD Seal electric sedan">
-      <h3>BYD Seal</h3>
-      <p>Modern electric sedan.</p>
-      <a href="contact.html?vehicle=BYD%20Seal" class="btn">Request Details</a>
-    </div>
-
-    <div class="card">
-      <img src="images/car2.jpg" alt="Geely Coolray SUV">
-      <h3>Geely Coolray</h3>
-      <p>Stylish and comfortable SUV.</p>
-      <a href="contact.html?vehicle=Geely%20Coolray" class="btn">Request Details</a>
-    </div>
-
-    <div class="card">
-      <img src="images/car3.jpg" alt="Chery Tiggo 8 SUV">
-      <h3>Chery Tiggo 8</h3>
-      <p>Spacious family SUV.</p>
-      <a href="contact.html?vehicle=Chery%20Tiggo%208" class="btn">Request Details</a>
-    </div>
-
-  </div>
+  <div class="car-grid" id="featuredGrid"></div>
 </section>
 
-<!-- NEW CAR CATALOGUE -->
+<!-- CAR CATALOGUE -->
 <section class="car-catalogue">
 
   <div class="catalogue-heading">
@@ -374,9 +361,10 @@
 
   <div class="price-note">
     <strong>Reference prices in USD:</strong>
-    These are illustrative planning estimates, not confirmed supplier
-    quotations. Actual prices depend on vehicle year, condition, trim,
-    mileage and supplier. Shipping, insurance, customs and Rwanda import
+    These are illustrative planning estimates based on indicative
+    China-side vehicle costs, not confirmed supplier quotations.
+    Actual prices depend on vehicle year, condition, trim, mileage
+    and supplier. Shipping, insurance, customs and Rwanda import
     charges are not included.
   </div>
 
@@ -392,7 +380,6 @@
       <option value="Pickup">Pickup</option>
       <option value="Hatchback">Hatchback</option>
       <option value="MPV">MPV / Minivan</option>
-      <option value="Electric">Electric</option>
     </select>
 
     <select id="carBrand" onchange="filterCars()">
@@ -408,10 +395,11 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>&copy; 2027 Lion-BD23 Auto Dealership. All Rights Reserved.</p>
+  <p>&copy; 2027 BD23 LION Co Ltd. All Rights Reserved.</p>
 </footer>
 
 <script>
+
 // MOBILE MENU
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -422,6 +410,35 @@ menuToggle.addEventListener("click", function () {
   const expanded = navLinks.classList.contains("active");
   menuToggle.setAttribute("aria-expanded", expanded);
 });
+
+
+// FEATURED VEHICLES
+const featuredCars = [
+  {
+    brand: "BYD",
+    model: "Seal",
+    type: "Sedan",
+    fuel: "Electric",
+    price: 22000,
+    folder: "byd-seal"
+  },
+  {
+    brand: "Geely",
+    model: "Coolray",
+    type: "SUV",
+    fuel: "Petrol",
+    price: 14000,
+    folder: "geely-coolray"
+  },
+  {
+    brand: "Chery",
+    model: "Tiggo 8",
+    type: "SUV",
+    fuel: "Petrol",
+    price: 21000,
+    folder: "chery-tiggo-8"
+  }
+];
 
 
 // 100 ADDITIONAL VEHICLES
@@ -552,11 +569,14 @@ const cars = [
 ];
 
 
-// GENERATE BRAND FILTER
+// GET PAGE ELEMENTS
 const carGrid = document.getElementById("carGrid");
 const carCount = document.getElementById("carCount");
 const brandSelect = document.getElementById("carBrand");
+const featuredGrid = document.getElementById("featuredGrid");
 
+
+// GENERATE BRAND FILTER
 const brands = [...new Set(cars.map(car => car[0]))];
 
 brands.forEach(brand => {
@@ -567,7 +587,7 @@ brands.forEach(brand => {
 });
 
 
-// CREATE A SAFE FOLDER NAME FOR EACH VEHICLE
+// CREATE A SAFE FOLDER NAME
 function carSlug(brand, model) {
   return (brand + "-" + model)
     .toLowerCase()
@@ -577,8 +597,10 @@ function carSlug(brand, model) {
 
 
 // SIX-IMAGE VEHICLE GALLERY
-function createGallery(brand, model) {
-  const folder = "images/cars/" + carSlug(brand, model);
+function createGallery(brand, model, customFolder = null) {
+
+  const folder = "images/cars/" +
+    (customFolder || carSlug(brand, model));
 
   const gallery = document.createElement("div");
   gallery.className = "car-gallery";
@@ -594,16 +616,17 @@ function createGallery(brand, model) {
   placeholder.textContent = "Add vehicle photos to its image folder";
 
   function setPhoto(number, selectedButton) {
+
     mainImage.style.display = "block";
     placeholder.style.display = "none";
+
     mainImage.src = folder + "/" + number + ".jpg";
     mainImage.alt = brand + " " + model + " photo " + number;
 
     mainImage.onerror = function () {
       mainImage.style.display = "none";
       placeholder.style.display = "flex";
-      placeholder.textContent =
-        "Photo " + number + " not added yet";
+      placeholder.textContent = "Photo " + number + " not added yet";
     };
 
     gallery.querySelectorAll(".photo-thumbnails button")
@@ -621,9 +644,17 @@ function createGallery(brand, model) {
   const thumbnails = document.createElement("div");
   thumbnails.className = "photo-thumbnails";
 
-  const labels = ["Front", "Rear", "Side", "Interior", "Dashboard", "Engine"];
+  const labels = [
+    "Front",
+    "Rear",
+    "Side",
+    "Interior",
+    "Dashboard",
+    "Engine"
+  ];
 
   for (let i = 1; i <= 6; i++) {
+
     const button = document.createElement("button");
     button.type = "button";
     button.title = labels[i - 1];
@@ -658,8 +689,90 @@ function createGallery(brand, model) {
 }
 
 
-// DISPLAY VEHICLE CARDS
+// CREATE A VEHICLE CARD
+function createCarCard(car, featured = false) {
+
+  const brand = car.brand || car[0];
+  const model = car.model || car[1];
+  const type = car.type || car[2];
+  const fuel = car.fuel || car[3];
+  const price = car.price || car[4];
+
+  const customFolder = car.folder || null;
+
+  const card = document.createElement("article");
+  card.className = "car-item";
+
+  card.appendChild(
+    createGallery(brand, model, customFolder)
+  );
+
+  const info = document.createElement("div");
+  info.className = "car-info";
+
+  const brandLabel = document.createElement("div");
+  brandLabel.className = "car-brand";
+  brandLabel.textContent = brand;
+
+  const title = document.createElement("h3");
+  title.textContent = model;
+
+  const priceElement = document.createElement("div");
+  priceElement.className = "car-price";
+  priceElement.textContent =
+    "$" + Number(price).toLocaleString("en-US");
+
+  const priceLabel = document.createElement("div");
+  priceLabel.className = "car-price-label";
+  priceLabel.textContent = "Illustrative reference price · USD";
+
+  const specs = document.createElement("div");
+  specs.className = "car-specs";
+
+  specs.innerHTML = `
+    <div class="car-spec">
+      Vehicle type
+      <strong>${type}</strong>
+    </div>
+    <div class="car-spec">
+      Fuel type
+      <strong>${fuel}</strong>
+    </div>
+  `;
+
+  const typeLabel = document.createElement("span");
+  typeLabel.className = "car-type";
+  typeLabel.textContent = type;
+
+  const quote = document.createElement("a");
+  quote.className = "car-quote";
+  quote.href = "contact.html?vehicle=" +
+    encodeURIComponent(brand + " " + model);
+  quote.textContent = "Request a Quote";
+
+  info.appendChild(brandLabel);
+  info.appendChild(title);
+  info.appendChild(priceElement);
+  info.appendChild(priceLabel);
+  info.appendChild(specs);
+  info.appendChild(typeLabel);
+  info.appendChild(quote);
+
+  card.appendChild(info);
+
+  return card;
+}
+
+
+// DISPLAY FEATURED CARS
+featuredCars.forEach(car => {
+  featuredGrid.appendChild(createCarCard(car, true));
+});
+
+
+// DISPLAY CATALOGUE VEHICLES
 function displayCars(list) {
+
   carGrid.innerHTML = "";
 
   carCount.textContent =
@@ -672,56 +785,14 @@ function displayCars(list) {
   }
 
   list.forEach(car => {
-    const [brand, model, type, fuel, price] = car;
-
-    const card = document.createElement("article");
-    card.className = "car-item";
-
-    card.appendChild(createGallery(brand, model));
-
-    const info = document.createElement("div");
-    info.className = "car-info";
-
-    info.innerHTML = `
-      <div class="car-brand">${brand}</div>
-      <h3>${model}</h3>
-
-      <div class="car-price">
-        $${price.toLocaleString("en-US")}
-      </div>
-
-      <div class="car-price-label">
-        Illustrative reference price · USD
-      </div>
-
-      <div class="car-specs">
-        <div class="car-spec">
-          Vehicle type
-          <strong>${type}</strong>
-        </div>
-
-        <div class="car-spec">
-          Fuel type
-          <strong>${fuel}</strong>
-        </div>
-      </div>
-
-      <span class="car-type">${type}</span>
-
-      <a class="car-quote"
-         href="contact.html?vehicle=${encodeURIComponent(brand + " " + model)}">
-        Request a Quote
-      </a>
-    `;
-
-    card.appendChild(info);
-    carGrid.appendChild(card);
+    carGrid.appendChild(createCarCard(car));
   });
 }
 
 
 // SEARCH AND FILTER
 function filterCars() {
+
   const search = document.getElementById("carSearch")
     .value.toLowerCase().trim();
 
@@ -729,12 +800,16 @@ function filterCars() {
   const brand = document.getElementById("carBrand").value;
 
   const filtered = cars.filter(car => {
+
     const matchesSearch =
       car[0].toLowerCase().includes(search) ||
       car[1].toLowerCase().includes(search);
 
-    const matchesType = type === "All" || car[2] === type;
-    const matchesBrand = brand === "All" || car[0] === brand;
+    const matchesType =
+      type === "All" || car[2] === type;
+
+    const matchesBrand =
+      brand === "All" || car[0] === brand;
 
     return matchesSearch && matchesType && matchesBrand;
   });
@@ -743,7 +818,7 @@ function filterCars() {
 }
 
 
-// START
+// START THE PAGE
 displayCars(cars);
 
 </script>
