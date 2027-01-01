@@ -16,8 +16,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- MAIN WEBSITE CSS -->
-    <link rel="stylesheet" href="/klein/style.css">
+    <link rel="stylesheet" href="style.css">
 
     <script src="https://kit.fontawesome.com/1165876da6.js" crossorigin="anonymous"></script>
 
@@ -33,10 +32,9 @@
             cursor: pointer;
         }
 
-        @media (max-width: 750px) {
+        @media (max-width: 650px) {
             nav {
                 position: sticky;
-                top: 0;
             }
 
             .menu-toggle {
@@ -79,7 +77,6 @@
 
         <button class="menu-toggle"
                 id="menuToggle"
-                type="button"
                 aria-label="Open navigation menu"
                 aria-expanded="false"
                 aria-controls="mainMenu">
@@ -87,7 +84,7 @@
         </button>
 
         <ul id="mainMenu">
-            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="index.html">Home</a></li>
             <li><a href="motorcycles.html">Motorcycles</a></li>
             <li><a href="cars.html">Cars</a></li>
             <li><a href="electric.html">Electric</a></li>
@@ -95,20 +92,21 @@
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
-
     </nav>
 
     <!-- HERO SECTION -->
     <section class="hero">
-        <div class="hero-text">
-            <p class="section-tag">CHINA TO RWANDA</p>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="hero-tag">CHINA TO RWANDA</p>
 
             <h1>
                 YOUR VEHICLES.<br>
                 <span>YOUR CHOICE.</span>
             </h1>
 
-            <p>
+            <p class="hero-description">
                 Premium motorcycles, cars and electric vehicles
                 sourced from China and delivered to Rwanda.
             </p>
@@ -122,16 +120,30 @@
                     Get a Quote
                 </a>
             </div>
+
+            <div class="hero-stats">
+                <div>
+                    <strong>01</strong>
+                    <span>Vehicle Sourcing</span>
+                </div>
+
+                <div>
+                    <strong>02</strong>
+                    <span>Shipping</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- PRODUCT COLLECTION -->
     <section class="products" id="products">
-
         <div class="section-heading">
             <p class="section-tag">EXPLORE OUR COLLECTION</p>
 
-            <h2>Find Your Next <span>Ride</span></h2>
+            <h2>
+                Find Your Next
+                <span>Ride</span>
+            </h2>
 
             <p>
                 Discover premium vehicles sourced from
@@ -141,6 +153,7 @@
 
         <div class="product-grid">
 
+            <!-- MOTORCYCLES -->
             <div class="card">
                 <div class="card-image">
                     <img src="images/hero-bike.jpg" alt="Premium motorcycle">
@@ -149,11 +162,19 @@
 
                 <div class="card-content">
                     <h3>Premium Motorcycles</h3>
-                    <p>Sport bikes, naked bikes, scooters and touring motorcycles.</p>
-                    <a href="motorcycles.html" class="card-link">Explore Motorcycles →</a>
+
+                    <p>
+                        Sport bikes, naked bikes, scooters
+                        and touring motorcycles.
+                    </p>
+
+                    <a href="motorcycles.html" class="card-link">
+                        Explore Motorcycles →
+                    </a>
                 </div>
             </div>
 
+            <!-- CARS -->
             <div class="card">
                 <div class="card-image">
                     <img src="images/car1.jpg" alt="Premium cars and SUVs">
@@ -162,11 +183,19 @@
 
                 <div class="card-content">
                     <h3>Premium Cars</h3>
-                    <p>Modern SUVs, luxury vehicles and reliable cars from China.</p>
-                    <a href="cars.html" class="card-link">Explore Cars →</a>
+
+                    <p>
+                        Modern SUVs, luxury vehicles
+                        and reliable cars from China.
+                    </p>
+
+                    <a href="cars.html" class="card-link">
+                        Explore Cars →
+                    </a>
                 </div>
             </div>
 
+            <!-- ELECTRIC VEHICLES -->
             <div class="card">
                 <div class="card-image">
                     <img src="images/car6.jpg" alt="Modern electric vehicle">
@@ -175,8 +204,15 @@
 
                 <div class="card-content">
                     <h3>Electric Vehicles</h3>
-                    <p>Discover electric cars, motorcycles and scooters.</p>
-                    <a href="electric.html" class="card-link">Explore EVs →</a>
+
+                    <p>
+                        Discover the next generation of
+                        electric cars, bikes and scooters.
+                    </p>
+
+                    <a href="electric.html" class="card-link">
+                        Explore EVs →
+                    </a>
                 </div>
             </div>
 
@@ -185,37 +221,56 @@
 
     <!-- WHY CHOOSE US -->
     <section class="why-us" id="about">
-
         <div class="section-heading">
             <p class="section-tag">WHY BD23 LION Co Ltd</p>
-            <h2>Why Choose <span>Us</span></h2>
-            <p>We make sourcing vehicles from China simple, clear and convenient.</p>
+
+            <h2>
+                Why Choose
+                <span>Us</span>
+            </h2>
+
+            <p>
+                We make sourcing vehicles from China
+                simple, clear and convenient.
+            </p>
         </div>
 
         <div class="why-grid">
 
             <div class="why-card">
-                <span class="process-number">01</span>
+                <div class="why-number">01</div>
                 <h3>Quality Selection</h3>
-                <p>We help you find vehicles that match your needs, style and budget.</p>
+                <p>
+                    We help you find vehicles that match
+                    your needs, style and budget.
+                </p>
             </div>
 
             <div class="why-card">
-                <span class="process-number">02</span>
+                <div class="why-number">02</div>
                 <h3>Competitive Prices</h3>
-                <p>Access a wide range of vehicles sourced from the Chinese market.</p>
+                <p>
+                    Access a wide range of vehicles
+                    sourced directly from the Chinese market.
+                </p>
             </div>
 
             <div class="why-card">
-                <span class="process-number">03</span>
+                <div class="why-number">03</div>
                 <h3>China to Rwanda</h3>
-                <p>From vehicle selection to shipping, we help simplify the process.</p>
+                <p>
+                    From vehicle selection to shipping,
+                    we help simplify the process.
+                </p>
             </div>
 
             <div class="why-card">
-                <span class="process-number">04</span>
+                <div class="why-number">04</div>
                 <h3>Customer Support</h3>
-                <p>Get assistance throughout your vehicle sourcing journey.</p>
+                <p>
+                    Get assistance throughout your
+                    vehicle sourcing journey.
+                </p>
             </div>
 
         </div>
@@ -223,43 +278,64 @@
 
     <!-- HOW IT WORKS -->
     <section class="process" id="process">
-
         <div class="section-heading">
             <p class="section-tag">HOW IT WORKS</p>
-            <h2>China <span>To Rwanda</span></h2>
-            <p>From choosing your vehicle to receiving it in Rwanda, we keep the process simple.</p>
+
+            <h2>
+                China <span>To Rwanda</span>
+            </h2>
+
+            <p>
+                From choosing your vehicle to receiving it
+                in Rwanda, we keep the process simple.
+            </p>
         </div>
 
         <div class="process-grid">
 
             <div class="process-card">
-                <span class="process-number">01</span>
+                <span>01</span>
                 <h3>Choose</h3>
-                <p>Find the motorcycle, car or electric vehicle you want.</p>
+                <p>
+                    Find the motorcycle, car or electric
+                    vehicle you want.
+                </p>
             </div>
 
             <div class="process-card">
-                <span class="process-number">02</span>
+                <span>02</span>
                 <h3>Get a Quote</h3>
-                <p>Contact us for vehicle pricing and shipping information.</p>
+                <p>
+                    Contact us for vehicle pricing
+                    and shipping information.
+                </p>
             </div>
 
             <div class="process-card">
-                <span class="process-number">03</span>
+                <span>03</span>
                 <h3>Inspection</h3>
-                <p>We help arrange vehicle inspection before shipping.</p>
+                <p>
+                    We help arrange vehicle inspection
+                    before shipping.
+                </p>
             </div>
 
             <div class="process-card">
-                <span class="process-number">04</span>
+                <span>04</span>
                 <h3>Shipping</h3>
-                <p>Your vehicle begins its journey from China to Rwanda.</p>
+                <p>
+                    Your vehicle begins its journey
+                    from China to Rwanda.
+                </p>
             </div>
 
             <div class="process-card">
-                <span class="process-number">05</span>
+                <span>05</span>
                 <h3>Arrival</h3>
-                <p>Your vehicle arrives in Rwanda.</p>
+                <p>
+                    Your vehicle arrives in Rwanda
+                    and the journey is complete.
+                </p>
             </div>
 
         </div>
@@ -267,30 +343,44 @@
 
     <!-- CALL TO ACTION -->
     <section class="cta-section" id="contact">
-
         <div class="cta-content">
             <p class="section-tag">READY TO START?</p>
 
-            <h2>Your Next Vehicle<br><span>Starts Here.</span></h2>
+            <h2>
+                Your Next Vehicle<br>
+                <span>Starts Here.</span>
+            </h2>
 
-            <p>Tell us what you're looking for and we'll help you source it from China.</p>
+            <p>
+                Tell us what you're looking for and
+                we'll help you source it from China.
+            </p>
 
             <div class="cta-buttons">
-                <a href="contact.html" class="btn">Contact BD23 LION Co Ltd</a>
-                <a href="shipping.html" class="btn btn-outline">Learn About Shipping</a>
+                <a href="contact.html" class="btn">
+                    Contact BD23 LION Co Ltd
+                </a>
+
+                <a href="shipping.html" class="btn btn-outline">
+                    Learn About Shipping
+                </a>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="footer">
         <div class="footer-container">
 
             <div class="footer-brand">
-                <h2>BD23 <span>LION</span></h2>
+                <h2>
+                    BD23 <span>LION</span>
+                </h2>
+
                 <p>
                     BD23 LION Co Ltd is your connection to vehicles
-                    from China. Motorcycles, cars and electric vehicles.
+                    from China. Motorcycles, cars and
+                    electric vehicles.
                 </p>
             </div>
 
@@ -319,35 +409,47 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2027 BD23 LION Co Ltd. All rights reserved.</p>
-            <p>Built for global vehicle sourcing.</p>
+            <p>
+                &copy; 2027 BD23 LION Co Ltd.
+                All rights reserved.
+            </p>
+
+            <p>
+                Built for global vehicle sourcing.
+            </p>
         </div>
     </footer>
 
-    <!-- MOBILE MENU -->
+    <!-- MOBILE MENU SCRIPT -->
     <script>
         const menuToggle = document.getElementById("menuToggle");
         const mainMenu = document.getElementById("mainMenu");
 
-        if (menuToggle && mainMenu) {
-            menuToggle.addEventListener("click", function () {
-                const isOpen = mainMenu.classList.toggle("active");
+        menuToggle.addEventListener("click", function () {
+            const isOpen = mainMenu.classList.toggle("active");
 
-                menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute("aria-expanded", isOpen);
 
-                menuToggle.innerHTML = isOpen
-                    ? '<i class="fas fa-times"></i>'
-                    : '<i class="fas fa-bars"></i>';
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        mainMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
             });
-
-            mainMenu.querySelectorAll("a").forEach(function (link) {
-                link.addEventListener("click", function () {
-                    mainMenu.classList.remove("active");
-                    menuToggle.setAttribute("aria-expanded", "false");
-                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-                });
-            });
-        }
+        });
     </script>
 
 </body>
