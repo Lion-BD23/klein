@@ -4,20 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | LION BD23 Auto Dealership</title>
-    <meta name="description" content="Contact LION BD23 for motorcycles, cars, electric vehicles and shipping from China to Rwanda.">
+
+    <title>Contact Us | BD23 LION Co Ltd</title>
+
+    <meta name="description" content="Contact BD23 LION Co Ltd for motorcycles, cars, electric vehicles and vehicle sourcing from China to African destinations.">
+
+    <meta name="theme-color" content="#111111">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Navigation -->
     <nav>
         <div class="logo">
-            <img src="images/logo.jpg" alt="LION BD23 Logo" class="lg">
-            <span>LION BD23</span>
+            <img src="images/logo.jpg"
+                 alt="BD23 LION Co Ltd Logo"
+                 class="lg">
+            <span>BD23 LION</span>
         </div>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
             ☰
         </button>
 
@@ -32,30 +43,43 @@
         </ul>
     </nav>
 
+    <!-- Hero Section -->
     <header class="page-hero">
-        <h1>Contact <span>LION BD23</span></h1>
-        <p>Have questions or want to order a vehicle from China? Talk to us today.</p>
+        <h1>Contact <span>BD23 LION</span></h1>
+
+        <p>
+            Looking for a motorcycle, car or electric vehicle
+            from China? Let's discuss your requirements.
+        </p>
     </header>
 
+    <!-- Contact Section -->
     <section class="contact-section">
+
         <div class="contact-container">
 
+            <!-- Contact Information -->
             <div class="contact-info">
+
                 <h2>Get In Touch</h2>
 
                 <p>
-                    We are ready to help you find motorcycles, cars and electric
-                    vehicles from China and arrange shipping to Rwanda.
+                    At BD23 LION Co Ltd, we help customers
+                    explore vehicle sourcing opportunities
+                    from China and discuss shipping arrangements
+                    to Rwanda and other African destinations.
                 </p>
 
                 <p>
-                    <strong>Business:</strong><br>
-                    LION BD23 Auto Dealership
+                    <strong>Business Name:</strong><br>
+                    BD23 LION Co Ltd
                 </p>
 
                 <p>
                     <strong>Phone / WhatsApp:</strong><br>
-                    <a href="https://wa.me/250786704111" target="_blank">
+                    <a href="https://wa.me/250786704111"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         +250 786 704 111
                     </a>
                 </p>
@@ -77,85 +101,268 @@
                     Rwanda
                 </p>
 
-                <a href="https://wa.me/250786704111" target="_blank" class="btn">
+                <a href="https://wa.me/250786704111"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn">
                     Chat With Us on WhatsApp
                 </a>
+
             </div>
 
+            <!-- Enquiry Form -->
             <div class="contact-form">
+
                 <h2>Send Us an Enquiry</h2>
 
                 <form id="contactForm">
 
-                    <label for="name">Your Full Name</label>
-                    <input type="text" id="name" placeholder="Enter your name" required>
+                    <label for="name">
+                        Your Full Name
+                    </label>
 
-                    <label for="phone">Your Phone Number</label>
-                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
 
-                    <label for="vehicle">Vehicle You Are Interested In</label>
+                    <label for="phone">
+                        Your Phone / WhatsApp Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+
+                    <label for="country">
+                        Your Destination Country
+                    </label>
+
+                    <input
+                        type="text"
+                        id="country"
+                        placeholder="Example: Rwanda, Uganda, Kenya..."
+                        required
+                    >
+
+                    <label for="vehicle">
+                        Vehicle Category
+                    </label>
+
                     <select id="vehicle" required>
-                        <option value="">Select vehicle type</option>
-                        <option value="Motorcycle">Motorcycle</option>
-                        <option value="Car">Car</option>
-                        <option value="Electric Vehicle">Electric Vehicle</option>
-                        <option value="Other">Other</option>
+
+                        <option value="">
+                            Select vehicle category
+                        </option>
+
+                        <option value="Motorcycle">
+                            Motorcycle
+                        </option>
+
+                        <option value="Car">
+                            Car
+                        </option>
+
+                        <option value="Electric Car">
+                            Electric Car
+                        </option>
+
+                        <option value="Electric Motorcycle">
+                            Electric Motorcycle
+                        </option>
+
+                        <option value="Electric Scooter">
+                            Electric Scooter
+                        </option>
+
+                        <option value="Electric Bicycle">
+                            Electric Bicycle
+                        </option>
+
+                        <option value="Pickup or Commercial Vehicle">
+                            Pickup / Commercial Vehicle
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
                     </select>
 
-                    <label for="message">Your Message</label>
-                    <textarea id="message" placeholder="Tell us what you are looking for..." required></textarea>
+                    <label for="model">
+                        Preferred Brand or Model
+                    </label>
+
+                    <input
+                        type="text"
+                        id="model"
+                        placeholder="Example: Toyota, BYD, CFMOTO..."
+                    >
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        rows="5"
+                        placeholder="Tell us what vehicle you are looking for, your budget or any questions..."
+                        required
+                    ></textarea>
 
                     <button type="submit" class="btn">
                         Send Enquiry on WhatsApp
                     </button>
 
                     <p class="contact-note">
-                        Clicking the button opens WhatsApp with your enquiry ready
-                        to send. You will need to press Send in WhatsApp.
+                        Your enquiry will be prepared in WhatsApp.
+                        Review it and press Send to contact our team.
                     </p>
 
                 </form>
+
             </div>
 
         </div>
+
     </section>
 
+    <!-- Business Information -->
+    <section class="products">
+
+        <h2>We're Ready to Hear From You</h2>
+
+        <p style="max-width: 750px; margin: auto; text-align: center; color: #ccc; line-height: 1.9;">
+
+            Whether you are an individual buyer,
+            a motorcycle dealer, a vehicle trader
+            or a business looking for transport solutions,
+            contact BD23 LION Co Ltd.
+
+            <br><br>
+
+            Tell us what you need, where you are located
+            and which vehicle interests you.
+            We look forward to discussing your enquiry.
+
+        </p>
+
+        <div style="text-align: center; margin-top: 30px;">
+
+            <a href="https://wa.me/250786704111"
+               class="btn"
+               target="_blank"
+               rel="noopener noreferrer">
+                Contact Us on WhatsApp
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2027 LION BD23 Auto Dealership. All Rights Reserved.</p>
-        <p>Bringing Quality Vehicles from China to Rwanda.</p>
+
+        <p>
+            &copy; 2027 BD23 LION Co Ltd.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Connecting African Customers with China's Vehicle Market.
+        </p>
+
     </footer>
 
+    <!-- JavaScript -->
     <script>
-        // Mobile navigation
-        const menuToggle = document.getElementById("menuToggle");
-        const navMenu = document.getElementById("navMenu");
+
+        // Mobile Navigation
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const navMenu =
+            document.getElementById("navMenu");
 
         menuToggle.addEventListener("click", function () {
+
             navMenu.classList.toggle("active");
+
+            const isExpanded =
+                navMenu.classList.contains("active");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                isExpanded
+            );
+
         });
 
-        // Contact form sends enquiry through WhatsApp
-        document.getElementById("contactForm").addEventListener("submit", function (event) {
-            event.preventDefault();
 
-            const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-            const vehicle = document.getElementById("vehicle").value;
-            const message = document.getElementById("message").value.trim();
+        // WhatsApp Enquiry Form
+        document.getElementById("contactForm")
+            .addEventListener("submit", function (event) {
 
-            const whatsappMessage =
-                "Hello LION BD23!\n\n" +
-                "Name: " + name + "\n" +
-                "Phone: " + phone + "\n" +
-                "Vehicle: " + vehicle + "\n" +
-                "Message: " + message;
+                event.preventDefault();
 
-            const whatsappURL =
-                "https://wa.me/250786704111?text=" +
-                encodeURIComponent(whatsappMessage);
+                const name =
+                    document.getElementById("name").value.trim();
 
-            window.open(whatsappURL, "_blank");
-        });
+                const phone =
+                    document.getElementById("phone").value.trim();
+
+                const country =
+                    document.getElementById("country").value.trim();
+
+                const vehicle =
+                    document.getElementById("vehicle").value;
+
+                const model =
+                    document.getElementById("model").value.trim();
+
+                const message =
+                    document.getElementById("message").value.trim();
+
+
+                const whatsappMessage =
+                    "Hello BD23 LION Co Ltd!\n\n" +
+
+                    "I would like to make a vehicle enquiry.\n\n" +
+
+                    "Name: " + name + "\n" +
+
+                    "Phone: " + phone + "\n" +
+
+                    "Destination Country: " + country + "\n" +
+
+                    "Vehicle Category: " + vehicle + "\n" +
+
+                    "Preferred Brand/Model: " +
+                    (model || "Not specified") + "\n\n" +
+
+                    "Message: " + message;
+
+
+                const whatsappURL =
+                    "https://wa.me/250786704111?text=" +
+                    encodeURIComponent(whatsappMessage);
+
+
+                window.open(
+                    whatsappURL,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+
+            });
+
     </script>
 
 </body>
