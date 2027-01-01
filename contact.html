@@ -4,179 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Contact Us | LION BD23 Auto Dealership</title>
-
     <meta name="description" content="Contact LION BD23 for motorcycles, cars, electric vehicles and shipping from China to Rwanda.">
-
     <link rel="stylesheet" href="style.css">
-
-    <link rel="stylesheet" href="style.css">
-        .contact-section {
-            padding: 60px 8%;
-        }
-
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 35px;
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .contact-info,
-        .contact-form {
-            background: #171717;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #333;
-        }
-
-        .contact-info h2,
-        .contact-form h2 {
-            color: #ff7300;
-            margin-bottom: 20px;
-        }
-
-        .contact-info p {
-            color: #ccc;
-            line-height: 1.8;
-            margin-bottom: 18px;
-        }
-
-        .contact-info a {
-            color: #ff7300;
-            text-decoration: none;
-        }
-
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        .contact-form label {
-            display: block;
-            color: #fff;
-            margin: 15px 0 8px;
-        }
-
-        .contact-form input,
-        .contact-form select,
-        .contact-form textarea {
-            width: 100%;
-            padding: 13px;
-            border: 1px solid #444;
-            border-radius: 6px;
-            background: #252525;
-            color: #fff;
-            font-size: 15px;
-            box-sizing: border-box;
-        }
-
-        .contact-form textarea {
-            min-height: 130px;
-            resize: vertical;
-        }
-
-        .contact-form button {
-            margin-top: 20px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .contact-note {
-            color: #aaa;
-            font-size: 13px;
-            margin-top: 12px;
-            line-height: 1.6;
-        }
-
-        @media (max-width: 750px) {
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-section {
-                padding: 40px 5%;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
     <nav>
         <div class="logo">
-            <img src="images/logo.jpg" class="lg" alt="LION BD23 Logo">
-            <span>LION-BD23</span>
+            <img src="images/logo.jpg" alt="LION BD23 Logo" class="lg">
+            <span>LION BD23</span>
         </div>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
             ☰
         </button>
 
-        <ul id="navLinks">
+        <ul id="navMenu">
             <li><a href="index.html">Home</a></li>
             <li><a href="motorcycles.html">Motorcycles</a></li>
             <li><a href="cars.html">Cars</a></li>
             <li><a href="electric.html">Electric</a></li>
             <li><a href="shipping.html">Shipping</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="contact.html" aria-current="page">Contact</a></li>
+            <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
         </ul>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-text">
+    <header class="page-hero">
+        <h1>Contact <span>LION BD23</span></h1>
+        <p>Have questions or want to order a vehicle from China? Talk to us today.</p>
+    </header>
 
-            <h1>CONTACT LION BD23</h1>
-
-            <p>
-                Looking for a motorcycle, car or electric vehicle
-                from China? Get in touch with us today.
-            </p>
-
-            <a href="https://wa.me/250786704111"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn">
-                Chat on WhatsApp
-            </a>
-
-        </div>
-    </section>
-
-    <!-- Contact Information and Form -->
     <section class="contact-section">
-
         <div class="contact-container">
 
-            <!-- Contact Information -->
             <div class="contact-info">
-
-                <h2>Get in Touch</h2>
+                <h2>Get In Touch</h2>
 
                 <p>
-                    Have questions about vehicle prices, availability
-                    or shipping from China to Rwanda?
-                    We are ready to assist you.
+                    We are ready to help you find motorcycles, cars and electric
+                    vehicles from China and arrange shipping to Rwanda.
                 </p>
 
                 <p>
-                    <strong>WhatsApp:</strong><br>
-                    <a href="https://wa.me/250786704111"
-                       target="_blank"
-                       rel="noopener noreferrer">
+                    <strong>Business:</strong><br>
+                    LION BD23 Auto Dealership
+                </p>
+
+                <p>
+                    <strong>Phone / WhatsApp:</strong><br>
+                    <a href="https://wa.me/250786704111" target="_blank">
                         +250 786 704 111
                     </a>
-                </p>
-
-                <p>
-                    <strong>WeChat ID:</strong><br>
-                    Mutiganda23
                 </p>
 
                 <p>
@@ -187,8 +68,8 @@
                 </p>
 
                 <p>
-                    <strong>Business:</strong><br>
-                    LION BD23 Auto Dealership
+                    <strong>WeChat ID:</strong><br>
+                    Mutiganda23
                 </p>
 
                 <p>
@@ -196,42 +77,24 @@
                     Rwanda
                 </p>
 
-                <p>
-                    <strong>Our Services:</strong><br>
-                    Motorcycles, Cars, Electric Vehicles
-                    and Shipping Support.
-                </p>
-
+                <a href="https://wa.me/250786704111" target="_blank" class="btn">
+                    Chat With Us on WhatsApp
+                </a>
             </div>
 
-            <!-- Contact Form -->
             <div class="contact-form">
-
                 <h2>Send Us an Enquiry</h2>
 
                 <form id="contactForm">
 
                     <label for="name">Your Full Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        placeholder="Enter your full name"
-                        required
-                    >
+                    <input type="text" id="name" placeholder="Enter your name" required>
 
-                    <label for="phone">Phone / WhatsApp Number</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="Enter your phone number"
-                        required
-                    >
+                    <label for="phone">Your Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
 
-                    <label for="vehicle">Vehicle Interested In</label>
-
-                    <select id="vehicle" name="vehicle" required>
+                    <label for="vehicle">Vehicle You Are Interested In</label>
+                    <select id="vehicle" required>
                         <option value="">Select vehicle type</option>
                         <option value="Motorcycle">Motorcycle</option>
                         <option value="Car">Car</option>
@@ -240,67 +103,39 @@
                     </select>
 
                     <label for="message">Your Message</label>
-
-                    <textarea
-                        id="message"
-                        name="message"
-                        placeholder="Tell us which vehicle you are interested in..."
-                        required
-                    ></textarea>
+                    <textarea id="message" placeholder="Tell us what you are looking for..." required></textarea>
 
                     <button type="submit" class="btn">
                         Send Enquiry on WhatsApp
                     </button>
 
                     <p class="contact-note">
-                        Your enquiry will open in WhatsApp.
-                        Review your message and press Send.
+                        Clicking the button opens WhatsApp with your enquiry ready
+                        to send. You will need to press Send in WhatsApp.
                     </p>
 
                 </form>
-
             </div>
 
         </div>
-
     </section>
 
-    <!-- Call to Action -->
-    <section class="products">
-
-        <h2>Let's Find Your Next Vehicle</h2>
-
-        <p style="text-align: center; color: #ccc; line-height: 1.8;">
-            Contact LION BD23 today and let us help you
-            find the right vehicle from China.
-        </p>
-
-        <div style="text-align: center; margin-top: 25px;">
-
-            <a href="https://wa.me/250786704111"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="btn">
-                WhatsApp Us
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- Footer -->
     <footer>
         <p>&copy; 2027 LION BD23 Auto Dealership. All Rights Reserved.</p>
+        <p>Bringing Quality Vehicles from China to Rwanda.</p>
     </footer>
 
-    <!-- WhatsApp Form and Mobile Menu -->
     <script>
+        // Mobile navigation
+        const menuToggle = document.getElementById("menuToggle");
+        const navMenu = document.getElementById("navMenu");
 
-        // Contact Form
-        const contactForm = document.getElementById("contactForm");
+        menuToggle.addEventListener("click", function () {
+            navMenu.classList.toggle("active");
+        });
 
-        contactForm.addEventListener("submit", function(event) {
-
+        // Contact form sends enquiry through WhatsApp
+        document.getElementById("contactForm").addEventListener("submit", function (event) {
             event.preventDefault();
 
             const name = document.getElementById("name").value.trim();
@@ -310,9 +145,9 @@
 
             const whatsappMessage =
                 "Hello LION BD23!\n\n" +
-                "My Name: " + name + "\n" +
-                "My Phone: " + phone + "\n" +
-                "Vehicle Interested In: " + vehicle + "\n" +
+                "Name: " + name + "\n" +
+                "Phone: " + phone + "\n" +
+                "Vehicle: " + vehicle + "\n" +
                 "Message: " + message;
 
             const whatsappURL =
@@ -320,23 +155,7 @@
                 encodeURIComponent(whatsappMessage);
 
             window.open(whatsappURL, "_blank");
-
         });
-
-        // Mobile Navigation
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
-
-        menuToggle.addEventListener("click", function() {
-
-            navLinks.classList.toggle("active");
-
-            const isExpanded = navLinks.classList.contains("active");
-
-            menuToggle.setAttribute("aria-expanded", isExpanded);
-
-        });
-
     </script>
 
 </body>
