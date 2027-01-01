@@ -1,31 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Electric Vehicles | LION BD23</title>
-
-    <meta name="description" content="Explore electric cars, motorcycles and scooters sourced from China by LION BD23 for customers in Rwanda.">
-
-    <meta name="theme-color" content="#0d0d0d">
+    <title>Electric Vehicles | BD23 LION Co Ltd</title>
+    <meta name="description" content="Discover electric cars, motorcycles, scooters and bicycles sourced from China by BD23 LION Co Ltd for African customers.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
-
     <script src="https://kit.fontawesome.com/1165876da6.js" crossorigin="anonymous"></script>
 
     <style>
         .electric-hero {
             background:
-                radial-gradient(circle at 80% 40%, rgba(255, 115, 0, .22), transparent 35%),
-                linear-gradient(135deg, #080808, #111 55%, #1b0d04);
+                radial-gradient(circle at 80% 40%, rgba(255,115,0,.22), transparent 35%),
+                linear-gradient(135deg,#080808,#111 55%,#1b0d04);
         }
 
         .electric-hero .hero-content {
@@ -34,477 +27,1435 @@
         }
 
         .electric-intro {
-            text-align: center;
-            max-width: 750px;
+            max-width: 800px;
             margin: auto;
-            color: #999;
+            text-align: center;
+            color: #aaa;
             line-height: 1.8;
         }
 
-        .electric-products .card-image img {
+        .catalogue-count {
+            text-align: center;
+            color: #aaa;
+            margin: 20px 0;
+        }
+
+        .catalogue-count strong {
+            color: #ff7300;
+        }
+
+        .electric-controls {
+            max-width: 950px;
+            margin: 30px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+
+        .electric-controls input,
+        .electric-controls select {
+            width: 100%;
+            padding: 14px;
+            background: #181818;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .electric-controls input:focus,
+        .electric-controls select:focus {
+            outline: none;
+            border-color: #ff7300;
+        }
+
+        .electric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+            gap: 22px;
+        }
+
+        .electric-card {
+            background: #151515;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: .3s ease;
+        }
+
+        .electric-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff7300;
+        }
+
+        .electric-image-area {
+            position: relative;
+            background: #222;
+        }
+
+        .electric-main-image,
+        .electric-placeholder {
+            width: 100%;
+            height: 215px;
+        }
+
+        .electric-main-image {
+            display: block;
             object-fit: cover;
         }
 
-        .electric-products .card-content {
+        .electric-placeholder {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+            background: linear-gradient(135deg,#242424,#101010);
+            color: #aaa;
+        }
+
+        .electric-placeholder i {
+            color: #ff7300;
+            font-size: 42px;
+        }
+
+        .electric-gallery {
+            display: grid;
+            grid-template-columns: repeat(6,1fr);
+            gap: 5px;
+            padding: 9px;
+            background: #101010;
+        }
+
+        .electric-thumb {
+            height: 45px;
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #222;
+            cursor: pointer;
+        }
+
+        .electric-thumb.active {
+            border-color: #ff7300;
+        }
+
+        .electric-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .electric-info {
+            padding: 17px;
+        }
+
+        .electric-badge {
+            display: inline-block;
+            background: #ff7300;
+            color: white;
+            padding: 5px 9px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .electric-info h3 {
+            color: white;
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .electric-info p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+            min-height: 65px;
+        }
+
+        .electric-price {
+            color: #ff7300;
+            font-size: 21px;
+            font-weight: 700;
+            margin: 14px 0 4px;
+        }
+
+        .electric-price small {
+            display: block;
+            color: #888;
+            font-size: 10px;
+            font-weight: 400;
+        }
+
+        .electric-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .electric-specs span {
+            background: #242424;
+            color: #ccc;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 10px;
+        }
+
+        .electric-quote {
+            display: block;
+            width: 100%;
+            padding: 11px;
+            margin-top: 14px;
             text-align: center;
+            text-decoration: none;
+            color: white;
+            background: #ff7300;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .electric-quote:hover {
+            background: #dc6200;
+        }
+
+        .electric-disclaimer {
+            max-width: 950px;
+            margin: 30px auto 0;
+            padding: 16px;
+            background: #191919;
+            border-left: 3px solid #ff7300;
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .no-results {
+            grid-column: 1/-1;
+            text-align: center;
+            color: #aaa;
+            padding: 45px 10px;
+        }
+
+        @media(max-width:600px) {
+            .electric-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .electric-hero .hero-content {
+                padding-top: 65px;
+                padding-bottom: 65px;
+            }
+
+            .electric-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
-
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">
+        <a href="index.html">
+            <img src="images/logo.jpg" class="lg" alt="BD23 LION Co Ltd Logo">
+        </a>
+    </div>
 
-    <nav>
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mainMenu">
+        <i class="fas fa-bars"></i>
+    </button>
 
-        <div class="logo">
-            <a href="index.html">
-                <img src="images/logo.jpg" class="lg" alt="LION BD23 Logo">
-            </a>
+    <ul id="mainMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="motorcycles.html">Motorcycles</a></li>
+        <li><a href="cars.html">Cars</a></li>
+        <li><a href="electric.html" aria-current="page">Electric</a></li>
+        <li><a href="shipping.html">Shipping</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero electric-hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <p class="hero-tag">THE FUTURE OF MOBILITY</p>
+
+        <h1>
+            ELECTRIC<br>
+            <span>VEHICLES.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover electric cars, motorcycles, scooters
+            and bicycles sourced from China for African markets.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#electric-products" class="btn">Explore Catalogue</a>
+            <a href="contact.html" class="btn btn-outline">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="categories">
+    <div class="section-heading">
+        <p class="section-tag">ELECTRIC MOBILITY</p>
+        <h2>Explore Electric <span>Mobility</span></h2>
+        <p>
+            Practical electric transportation options
+            for individuals, families and businesses.
+        </p>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card">
+            <h3>Electric Cars</h3>
+            <p>Family vehicles, SUVs, sedans and city cars.</p>
         </div>
 
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="mainMenu">
-
-            <i class="fas fa-bars"></i>
-
-        </button>
-
-        <ul id="mainMenu">
-
-            <li><a href="index.html">Home</a></li>
-
-            <li><a href="motorcycles.html">Motorcycles</a></li>
-
-            <li><a href="cars.html">Cars</a></li>
-
-            <li><a href="electric.html" aria-current="page">Electric</a></li>
-
-            <li><a href="shipping.html">Shipping</a></li>
-
-            <li><a href="about.html">About</a></li>
-
-            <li><a href="contact.html">Contact</a></li>
-
-        </ul>
-
-    </nav>
-
-
-    <!-- HERO SECTION -->
-
-    <section class="hero electric-hero">
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-
-            <p class="hero-tag">
-                THE FUTURE OF MOBILITY
-            </p>
-
-            <h1>
-                ELECTRIC<br>
-                <span>VEHICLES.</span>
-            </h1>
-
-            <p class="hero-description">
-
-                Discover modern electric cars, motorcycles
-                and scooters sourced from China for Rwanda.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#electric-products" class="btn">
-                    Explore Electric Vehicles
-                </a>
-
-                <a href="contact.html" class="btn btn-outline">
-                    Request a Quote
-                </a>
-
-            </div>
-
+        <div class="category-card">
+            <h3>Electric Motorcycles</h3>
+            <p>Motorcycle-style electric vehicles for commuting and business.</p>
         </div>
 
-    </section>
+        <div class="category-card">
+            <h3>Electric Scooters</h3>
+            <p>Practical two-wheelers for everyday transportation.</p>
+        </div>
+
+        <div class="category-card">
+            <h3>Electric Bicycles</h3>
+            <p>Pedal-assist and electric bicycles for short-distance travel.</p>
+        </div>
+    </div>
+</section>
 
 
-    <!-- ELECTRIC CATEGORIES -->
+<!-- CATALOGUE -->
+<section class="products" id="electric-products">
 
-    <section class="categories">
+    <div class="section-heading">
+        <p class="section-tag">BD23 LION COLLECTION</p>
+        <h2>Electric Vehicle <span>Catalogue</span></h2>
+        <p class="electric-intro">
+            Browse real manufacturer model names. Each vehicle has
+            its own description, reference price and photo gallery.
+        </p>
+    </div>
 
-        <div class="section-heading">
+    <div class="electric-controls">
+        <input
+            type="search"
+            id="electricSearch"
+            placeholder="Search brand or model..."
+            aria-label="Search electric vehicles">
 
-            <p class="section-tag">
-                ELECTRIC MOBILITY
-            </p>
+        <select id="electricFilter" aria-label="Filter vehicle category">
+            <option value="all">All Categories</option>
+            <option value="car">Electric Cars</option>
+            <option value="motorcycle">Electric Motorcycles</option>
+            <option value="scooter">Electric Scooters</option>
+            <option value="bicycle">Electric Bicycles</option>
+        </select>
+    </div>
 
-            <h2>
-                Explore Electric
-                <span>Mobility</span>
-            </h2>
+    <p class="catalogue-count" id="catalogueCount"></p>
 
+    <div class="electric-grid" id="electricVehicleGrid"></div>
+
+    <div class="electric-disclaimer">
+        <strong>Important price and availability notice:</strong>
+        Prices shown are illustrative China-side reference estimates in US dollars.
+        They are not verified supplier quotations, confirmed stock prices or guaranteed
+        offers. Shipping, insurance, customs duties, taxes and other import charges
+        are not included. Vehicle specifications, battery options, model-year versions
+        and export availability must be confirmed with the supplier before ordering.
+        Some models may require local registration or approval depending on the
+        destination country's regulations.
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="cta-content">
+        <p class="section-tag">MAKE THE ELECTRIC MOVE</p>
+
+        <h2>
+            Ready to Go<br>
+            <span>Electric?</span>
+        </h2>
+
+        <p>
+            Contact BD23 LION Co Ltd to discuss sourcing
+            an electric vehicle from China for your market.
+        </p>
+
+        <div class="cta-buttons">
+            <a href="contact.html" class="btn">Contact BD23 LION</a>
+            <a href="shipping.html" class="btn btn-outline">Shipping Information</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2>BD23 <span>LION</span></h2>
             <p>
-                Discover modern electric transportation
-                options from Chinese manufacturers.
+                Your connection to vehicle sourcing from China.
+                Cars, motorcycles and electric mobility solutions.
             </p>
-
         </div>
 
-
-        <div class="category-grid">
-
-            <div class="category-card">
-
-                <h3>Electric Cars</h3>
-
-                <p>
-                    Modern electric vehicles designed
-                    for comfort, performance and efficiency.
-                </p>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <h3>Electric Motorcycles</h3>
-
-                <p>
-                    Quiet, efficient and modern
-                    electric motorcycles.
-                </p>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <h3>Electric Scooters</h3>
-
-                <p>
-                    Practical electric scooters
-                    for everyday transportation.
-                </p>
-
-            </div>
-
-
-            <div class="category-card">
-
-                <h3>EV Technology</h3>
-
-                <p>
-                    Explore the latest electric mobility
-                    technology from Chinese manufacturers.
-                </p>
-
-            </div>
-
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="motorcycles.html">Motorcycles</a>
+            <a href="cars.html">Cars</a>
+            <a href="electric.html">Electric Vehicles</a>
         </div>
 
-    </section>
-
-
-    <!-- FEATURED ELECTRIC VEHICLES -->
-
-    <section class="products electric-products" id="electric-products">
-
-        <div class="section-heading">
-
-            <p class="section-tag">
-                OUR COLLECTION
-            </p>
-
-            <h2>
-                Featured Electric
-                <span>Vehicles</span>
-            </h2>
-
-            <p>
-                Find electric transportation options
-                that match your lifestyle and budget.
-            </p>
-
+        <div class="footer-links">
+            <h3>Company</h3>
+            <a href="about.html">About Us</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="contact.html">Contact</a>
         </div>
 
+        <div class="footer-contact">
+            <h3>China to Africa</h3>
+            <p>Vehicle sourcing</p>
+            <p>Inspection support</p>
+            <p>Shipping assistance</p>
+        </div>
 
-        <div class="product-grid">
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2027 BD23 LION Co Ltd. All rights reserved.</p>
+        <p>Built for global vehicle sourcing.</p>
+    </div>
+</footer>
 
 
-            <!-- ELECTRIC CAR -->
+<script>
 
-            <div class="card">
+// =====================================================
+// ELECTRIC VEHICLE DATABASE
+// Prices are illustrative estimates, not supplier quotes.
+// =====================================================
 
-                <div class="card-image">
+const electricVehicles = [
 
-                    <img src="images/car6.jpg"
-                         alt="Modern electric car">
+    // =================================================
+    // ELECTRIC CARS
+    // =================================================
 
-                    <span class="card-badge">
-                        ELECTRIC CAR
-                    </span>
+    {
+        brand:"BYD",
+        model:"Dolphin Surf",
+        category:"car",
+        price:8500,
+        folder:"byd-dolphin-surf",
+        description:"Compact city electric car suited to urban commuting, personal transport and customers looking for an economical entry into electric mobility."
+    },
+    {
+        brand:"BYD",
+        model:"Dolphin",
+        category:"car",
+        price:12500,
+        folder:"byd-dolphin",
+        description:"Practical electric hatchback with a family-friendly cabin. A useful option for city driving, private owners and urban fleet operators."
+    },
+    {
+        brand:"BYD",
+        model:"Atto 2",
+        category:"car",
+        price:14500,
+        folder:"byd-atto-2",
+        description:"Compact electric SUV-style vehicle for customers who want a higher-riding body style and practical everyday passenger transport."
+    },
+    {
+        brand:"BYD",
+        model:"Atto 3 EVO",
+        category:"car",
+        price:22000,
+        folder:"byd-atto-3-evo",
+        description:"Electric crossover aimed at families and business users who want an SUV format for daily journeys and longer trips."
+    },
+    {
+        brand:"BYD",
+        model:"Seal",
+        category:"car",
+        price:22000,
+        folder:"byd-seal",
+        description:"Electric sedan with a sporty design, suitable for private ownership, executive transport and customers seeking a premium-feeling car."
+    },
+    {
+        brand:"BYD",
+        model:"Seal U",
+        category:"car",
+        price:23000,
+        folder:"byd-seal-u",
+        description:"Family-oriented electric SUV with a spacious body style, suitable for passenger transport and family use."
+    },
+    {
+        brand:"BYD",
+        model:"Sealion 7",
+        category:"car",
+        price:26000,
+        folder:"byd-sealion-7",
+        description:"Modern electric SUV with a premium design, aimed at families and customers looking for a larger electric vehicle."
+    },
+    {
+        brand:"BYD",
+        model:"Tang",
+        category:"car",
+        price:32000,
+        folder:"byd-tang",
+        description:"Larger electric SUV option for families and executive passenger transport. Confirm seating configuration and exact version."
+    },
+    {
+        brand:"BYD",
+        model:"Han",
+        category:"car",
+        price:27000,
+        folder:"byd-han",
+        description:"Premium electric sedan suited to executive transport, business fleets and private customers who prefer a larger saloon."
+    },
+    {
+        brand:"Geely",
+        model:"EX2",
+        category:"car",
+        price:9500,
+        folder:"geely-ex2",
+        description:"Small battery-electric hatchback designed for everyday urban mobility, personal transport and cost-conscious buyers."
+    },
+    {
+        brand:"Geely Galaxy",
+        model:"E5",
+        category:"car",
+        price:14500,
+        folder:"geely-galaxy-e5",
+        description:"Electric family SUV with a practical body style for daily commuting, family journeys and private transport."
+    },
+    {
+        brand:"ZEEKR",
+        model:"001",
+        category:"car",
+        price:33000,
+        folder:"zeekr-001",
+        description:"Premium electric shooting-brake vehicle for executive users and buyers interested in a spacious, high-end electric car."
+    },
+    {
+        brand:"ZEEKR",
+        model:"7X",
+        category:"car",
+        price:28000,
+        folder:"zeekr-7x",
+        description:"Electric SUV designed for family and executive use, with a larger body style suited to passenger comfort."
+    },
+    {
+        brand:"Xiaomi",
+        model:"SU7",
+        category:"car",
+        price:30000,
+        folder:"xiaomi-su7",
+        description:"Technology-focused electric sedan for private and executive customers who prefer a modern saloon."
+    },
+    {
+        brand:"Xiaomi",
+        model:"YU7",
+        category:"car",
+        price:35000,
+        folder:"xiaomi-yu7",
+        description:"Electric SUV with a modern design, suitable for family transport and customers seeking a premium crossover."
+    },
+    {
+        brand:"XPENG",
+        model:"MONA M03",
+        category:"car",
+        price:15500,
+        folder:"xpeng-mona-m03",
+        description:"Electric sedan aimed at everyday passenger use and buyers looking for a modern, relatively accessible electric car."
+    },
+    {
+        brand:"XPENG",
+        model:"P7",
+        category:"car",
+        price:25000,
+        folder:"xpeng-p7",
+        description:"Modern electric sedan for private owners, executive transport and customers who prefer a sporty saloon."
+    },
+    {
+        brand:"XPENG",
+        model:"G9",
+        category:"car",
+        price:32000,
+        folder:"xpeng-g9",
+        description:"Larger electric SUV for family and executive transport. Confirm the battery and drivetrain version before ordering."
+    },
+    {
+        brand:"Toyota",
+        model:"bZ3X",
+        category:"car",
+        price:16000,
+        folder:"toyota-bz3x",
+        description:"China-market Toyota electric SUV, worth considering for customers who prefer the Toyota brand and an SUV body style."
+    },
+    {
+        brand:"Toyota",
+        model:"bZ4X",
+        category:"car",
+        price:22000,
+        folder:"toyota-bz4x",
+        description:"Battery-electric Toyota SUV for family and private transport. Confirm the exact China-market specification and charging compatibility."
+    },
+    {
+        brand:"GAC AION",
+        model:"Y Plus",
+        category:"car",
+        price:14500,
+        folder:"gac-aion-y-plus",
+        description:"Practical electric family vehicle with a spacious crossover-style design, suitable for daily passenger transport."
+    },
+    {
+        brand:"GAC AION",
+        model:"V",
+        category:"car",
+        price:18000,
+        folder:"gac-aion-v",
+        description:"Electric SUV option for families and business users who need a practical passenger vehicle."
+    },
+    {
+        brand:"BMW",
+        model:"iX1",
+        category:"car",
+        price:36000,
+        folder:"bmw-ix1",
+        description:"Premium compact electric SUV for executive customers and buyers seeking an international luxury brand."
+    },
+    {
+        brand:"BMW",
+        model:"iX3",
+        category:"car",
+        price:42000,
+        folder:"bmw-ix3",
+        description:"Premium electric SUV suited to executive and family transport. Check the production version and model year."
+    },
+    {
+        brand:"BMW",
+        model:"i3 Electric Sedan",
+        category:"car",
+        price:33000,
+        folder:"bmw-i3-electric-sedan",
+        description:"China-market electric sedan with a long-wheelbase design, suitable for private and executive passenger transport."
+    },
+
+
+    // =================================================
+    // ELECTRIC MOTORCYCLES
+    // =================================================
+
+    {
+        brand:"YADEA",
+        model:"Kemper",
+        category:"motorcycle",
+        price:3200,
+        folder:"yadea-kemper",
+        description:"Performance-oriented electric motorcycle for riders who want a more powerful motorcycle-style alternative to a basic commuter scooter."
+    },
+    {
+        brand:"YADEA",
+        model:"Keeness",
+        category:"motorcycle",
+        price:2800,
+        folder:"yadea-keeness",
+        description:"Sport-styled electric motorcycle suitable for personal commuting and customers interested in a modern motorcycle design."
+    },
+    {
+        brand:"YADEA",
+        model:"VELAX",
+        category:"motorcycle",
+        price:2300,
+        folder:"yadea-velax",
+        description:"Electric motorcycle range option for daily riders. Confirm the market-specific battery, motor and speed configuration."
+    },
+    {
+        brand:"YADEA",
+        model:"VEKOO",
+        category:"motorcycle",
+        price:2100,
+        folder:"yadea-vekoo",
+        description:"Electric two-wheeler for personal transport and daily commuting. Confirm the exact export specification."
+    },
+    {
+        brand:"YADEA",
+        model:"GT70",
+        category:"motorcycle",
+        price:1900,
+        folder:"yadea-gt70",
+        description:"Electric motorcycle-style model for everyday travel and customers seeking a recognizable YADEA product."
+    },
+    {
+        brand:"YADEA",
+        model:"GT80",
+        category:"motorcycle",
+        price:2200,
+        folder:"yadea-gt80",
+        description:"Electric two-wheeler in YADEA's GT range, suitable for customers comparing motorcycle-style electric transport."
+    },
+    {
+        brand:"YADEA",
+        model:"GS80",
+        category:"motorcycle",
+        price:2000,
+        folder:"yadea-gs80",
+        description:"Electric motorcycle-style option for daily personal transport. Confirm battery capacity and local road approval."
+    },
+    {
+        brand:"YADEA",
+        model:"GS70",
+        category:"motorcycle",
+        price:1800,
+        folder:"yadea-gs70",
+        description:"Electric two-wheeler for everyday mobility and short-to-medium commuting, subject to the selected version."
+    },
+    {
+        brand:"SUNRA",
+        model:"Legend",
+        category:"motorcycle",
+        price:1800,
+        folder:"sunra-legend",
+        description:"SUNRA high-speed electric model for customers looking for a motorcycle-style electric vehicle. Confirm motor and speed class."
+    },
+    {
+        brand:"SUNRA",
+        model:"Future",
+        category:"motorcycle",
+        price:1600,
+        folder:"sunra-future",
+        description:"Electric motorcycle-style model for personal transport and everyday commuting. Confirm battery type and export configuration."
+    },
+    {
+        brand:"SUNRA",
+        model:"Future 2000W",
+        category:"motorcycle",
+        price:1900,
+        folder:"sunra-future-2000w",
+        description:"Listed SUNRA 2000W version for riders who want a higher-powered electric two-wheeler. Confirm rated and peak motor power."
+    },
+    {
+        brand:"LVNENG",
+        model:"NCE",
+        category:"motorcycle",
+        price:1700,
+        folder:"lvneng-nce",
+        description:"Electric motorcycle with a listed 3900W motor version. A possible option for commuting and commercial riders."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX08max",
+        category:"motorcycle",
+        price:1900,
+        folder:"lvneng-lx08max",
+        description:"Listed 4000W electric motorcycle version with a motorcycle-style design. Confirm braking, battery and homologation details."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX08",
+        category:"motorcycle",
+        price:1750,
+        folder:"lvneng-lx08",
+        description:"Electric motorcycle model for daily mobility and personal transport. Confirm motor rating and available battery options."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX06max",
+        category:"motorcycle",
+        price:1850,
+        folder:"lvneng-lx06max",
+        description:"Listed 4000W version for customers seeking a higher-powered electric motorcycle. Verify local registration requirements."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX06-45",
+        category:"motorcycle",
+        price:1450,
+        folder:"lvneng-lx06-45",
+        description:"Electric two-wheeler model for daily use. Confirm the 45-class speed specification and local licensing rules."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX05",
+        category:"motorcycle",
+        price:1500,
+        folder:"lvneng-lx05",
+        description:"Listed in 2000W–3000W versions, making it a model to compare for everyday commuting and delivery work."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX04",
+        category:"motorcycle",
+        price:1300,
+        folder:"lvneng-lx04",
+        description:"Adult electric motorcycle model with a compact wheel format. Confirm suitability for local roads and rider requirements."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX02",
+        category:"motorcycle",
+        price:1350,
+        folder:"lvneng-lx02",
+        description:"Listed 2050W electric motorcycle model for personal commuting and practical daily mobility."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX01",
+        category:"motorcycle",
+        price:1250,
+        folder:"lvneng-lx01",
+        description:"Electric moped model with a listed 2020W motor, worth considering for city commuting and delivery use."
+    },
+    {
+        brand:"LVNENG",
+        model:"LX09",
+        category:"motorcycle",
+        price:1450,
+        folder:"lvneng-lx09",
+        description:"Electric two-wheeler with front disc and rear drum brake details listed by the manufacturer. Confirm the exact version."
+    },
+
+
+    // =================================================
+    // ELECTRIC SCOOTERS
+    // =================================================
+
+    {
+        brand:"SUNRA",
+        model:"DREAM 7",
+        category:"scooter",
+        price:1050,
+        folder:"sunra-dream-7",
+        description:"Moped-style electric scooter for personal commuting, errands and everyday urban transportation."
+    },
+    {
+        brand:"SUNRA",
+        model:"Dream6",
+        category:"scooter",
+        price:950,
+        folder:"sunra-dream6",
+        description:"Practical electric moped model for daily mobility and customers seeking a simple seated electric two-wheeler."
+    },
+    {
+        brand:"SUNRA",
+        model:"K6L",
+        category:"scooter",
+        price:1050,
+        folder:"sunra-k6l",
+        description:"Electric moped option for everyday travel. Confirm battery size, charging system and available configurations."
+    },
+    {
+        brand:"SUNRA",
+        model:"K3L",
+        category:"scooter",
+        price:900,
+        folder:"sunra-k3l",
+        description:"Compact electric moped for commuting, short errands and cost-conscious personal transport."
+    },
+    {
+        brand:"SUNRA",
+        model:"K6",
+        category:"scooter",
+        price:1000,
+        folder:"sunra-k6",
+        description:"Seated electric moped model for everyday urban mobility and personal commuting."
+    },
+    {
+        brand:"SUNRA",
+        model:"K3",
+        category:"scooter",
+        price:850,
+        folder:"sunra-k3",
+        description:"Electric scooter option for customers who want a practical and compact everyday transport solution."
+    },
+    {
+        brand:"SUNRA",
+        model:"F3",
+        category:"scooter",
+        price:900,
+        folder:"sunra-f3",
+        description:"Moped-style electric model for short-distance commuting and daily personal use."
+    },
+    {
+        brand:"SUNRA",
+        model:"Amalfi",
+        category:"scooter",
+        price:1100,
+        folder:"sunra-amalfi",
+        description:"Stylish seated electric scooter for urban riders who want practical mobility with a distinctive design."
+    },
+    {
+        brand:"SUNRA",
+        model:"M7",
+        category:"scooter",
+        price:1250,
+        folder:"sunra-m7",
+        description:"Electric moped model for daily transportation. Ask about the battery configuration and export version."
+    },
+    {
+        brand:"SUNRA",
+        model:"M3",
+        category:"scooter",
+        price:950,
+        folder:"sunra-m3",
+        description:"Compact electric scooter model for everyday commuting and short-distance passenger mobility."
+    },
+    {
+        brand:"SUNRA",
+        model:"SHARK",
+        category:"scooter",
+        price:1200,
+        folder:"sunra-shark",
+        description:"Electric moped-style option for riders looking for a distinctive design and practical daily transport."
+    },
+    {
+        brand:"SUNRA",
+        model:"ZENO",
+        category:"scooter",
+        price:1000,
+        folder:"sunra-zeno",
+        description:"Electric two-wheeler in SUNRA's moped range, suitable for personal transport and daily errands."
+    },
+    {
+        brand:"SUNRA",
+        model:"EVA",
+        category:"scooter",
+        price:850,
+        folder:"sunra-eva",
+        description:"Compact electric moped option for city mobility and customers seeking an accessible electric scooter."
+    },
+    {
+        brand:"SUNRA",
+        model:"X9",
+        category:"scooter",
+        price:750,
+        folder:"sunra-x9",
+        description:"Small-size electric model for short urban journeys and convenient personal transportation."
+    },
+    {
+        brand:"SUNRA",
+        model:"X7",
+        category:"scooter",
+        price:700,
+        folder:"sunra-x7",
+        description:"Compact electric two-wheeler for short-distance trips and customers looking for a smaller vehicle."
+    },
+    {
+        brand:"LUYUAN",
+        model:"S95",
+        category:"scooter",
+        price:1500,
+        folder:"luyuan-s95",
+        description:"Performance electric scooter for riders seeking a more powerful seated two-wheeler. Confirm motor and battery version."
+    },
+    {
+        brand:"LUYUAN",
+        model:"S90",
+        category:"scooter",
+        price:1450,
+        folder:"luyuan-s90",
+        description:"Performance electric scooter with an L3e version listed by LUYUAN. Check local classification and licensing rules."
+    },
+    {
+        brand:"LUYUAN",
+        model:"MQN8",
+        category:"scooter",
+        price:1200,
+        folder:"luyuan-mqn8",
+        description:"LUYUAN performance scooter model for personal mobility and customers comparing higher-specification electric two-wheelers."
+    },
+    {
+        brand:"LUYUAN",
+        model:"MKK",
+        category:"scooter",
+        price:1100,
+        folder:"luyuan-mkk",
+        description:"Electric scooter model in LUYUAN's performance range. Confirm battery and motor options before sourcing."
+    },
+    {
+        brand:"LUYUAN",
+        model:"S75",
+        category:"scooter",
+        price:1050,
+        folder:"luyuan-s75",
+        description:"Standard electric scooter option for everyday commuting and personal transport."
+    },
+    {
+        brand:"LUYUAN",
+        model:"S70 Pro",
+        category:"scooter",
+        price:1150,
+        folder:"luyuan-s70-pro",
+        description:"Electric scooter with listed L1e and L3e versions. Select the correct speed class for the destination market."
+    },
+    {
+        brand:"LUYUAN",
+        model:"S70",
+        category:"scooter",
+        price:950,
+        folder:"luyuan-s70",
+        description:"Standard electric scooter for daily commuting, errands and urban personal mobility."
+    },
+    {
+        brand:"LUYUAN",
+        model:"ZQQ2",
+        category:"scooter",
+        price:850,
+        folder:"luyuan-zqq2",
+        description:"Electric scooter model listed in the L1e category, suitable for customers seeking a practical commuter option."
+    },
+    {
+        brand:"LUYUAN",
+        model:"DM 01",
+        category:"scooter",
+        price:1300,
+        folder:"luyuan-dm-01",
+        description:"LUYUAN delivery-focused electric model, worth considering for courier businesses and last-mile delivery operations."
+    },
+
+
+    // =================================================
+    // ELECTRIC BICYCLES
+    // =================================================
+
+    {
+        brand:"LUYUAN",
+        model:"M05",
+        category:"bicycle",
+        price:550,
+        folder:"luyuan-m05",
+        description:"Urban electric bicycle model for short-distance commuting, personal errands and economical everyday mobility."
+    },
+    {
+        brand:"LUYUAN",
+        model:"G01",
+        category:"bicycle",
+        price:600,
+        folder:"luyuan-g01",
+        description:"Electric bicycle option for city and neighbourhood journeys. Confirm pedal-assist and battery specifications."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-S1E",
+        category:"bicycle",
+        price:650,
+        folder:"luyuan-eb-s1e",
+        description:"EEC-listed electric bicycle model for personal transport and customers seeking an export-oriented bicycle option."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-S1",
+        category:"bicycle",
+        price:550,
+        folder:"luyuan-eb-s1",
+        description:"Electric bicycle for everyday short journeys, neighbourhood travel and practical personal mobility."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-S2",
+        category:"bicycle",
+        price:600,
+        folder:"luyuan-eb-s2",
+        description:"Electric bicycle model for commuting and personal transport. Confirm battery capacity and pedal-assist configuration."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-2M",
+        category:"bicycle",
+        price:650,
+        folder:"luyuan-eb-2m",
+        description:"Urban electric bicycle option for daily riders and customers looking for a practical two-wheel transport solution."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-2C",
+        category:"bicycle",
+        price:650,
+        folder:"luyuan-eb-2c",
+        description:"Electric bicycle model for personal commuting and short trips. Ask for the correct battery and frame version."
+    },
+    {
+        brand:"LUYUAN",
+        model:"EB-1M",
+        category:"bicycle",
+        price:500,
+        folder:"luyuan-eb-1m",
+        description:"Suburban electric bicycle model for neighbourhood journeys and everyday personal transport."
+    },
+    {
+        brand:"LUYUAN",
+        model:"FB-03",
+        category:"bicycle",
+        price:700,
+        folder:"luyuan-fb-03",
+        description:"Folding electric bicycle for customers who need compact storage and convenient short-distance transportation."
+    },
+    {
+        brand:"SUNRA",
+        model:"S1",
+        category:"bicycle",
+        price:450,
+        folder:"sunra-s1",
+        description:"Electric bicycle option for short-distance journeys, local commuting and everyday personal mobility."
+    },
+    {
+        brand:"SUNRA",
+        model:"Tiger",
+        category:"bicycle",
+        price:550,
+        folder:"sunra-tiger",
+        description:"Electric bicycle model for riders seeking practical daily transport. Confirm the exact bicycle configuration."
+    },
+    {
+        brand:"SUNRA",
+        model:"Tank",
+        category:"bicycle",
+        price:600,
+        folder:"sunra-tank",
+        description:"Electric bicycle in SUNRA's bicycle range for everyday journeys and personal transportation."
+    },
+    {
+        brand:"SUNRA",
+        model:"Flora",
+        category:"bicycle",
+        price:450,
+        folder:"sunra-flora",
+        description:"Electric bicycle model for short urban journeys, errands and convenient everyday riding."
+    },
+    {
+        brand:"YADEA",
+        model:"TROOPER-01 PLUS",
+        category:"bicycle",
+        price:850,
+        folder:"yadea-trooper-01-plus",
+        description:"YADEA electric bicycle for customers who want a recognizable international two-wheeler brand and practical daily mobility."
+    }
+
+];
+
+
+// =====================================================
+// CATEGORY LABELS AND ICONS
+// =====================================================
+
+const categoryDetails = {
+    car: {
+        label: "ELECTRIC CAR",
+        icon: "fa-car"
+    },
+    motorcycle: {
+        label: "ELECTRIC MOTORCYCLE",
+        icon: "fa-motorcycle"
+    },
+    scooter: {
+        label: "ELECTRIC SCOOTER",
+        icon: "fa-motorcycle"
+    },
+    bicycle: {
+        label: "ELECTRIC BICYCLE",
+        icon: "fa-bicycle"
+    }
+};
+
+
+// =====================================================
+// WHATSAPP
+// =====================================================
+
+const whatsappNumber = "250786704111";
+
+
+// =====================================================
+// DISPLAY CATALOGUE
+// =====================================================
+
+function displayElectricVehicles() {
+
+    const grid = document.getElementById("electricVehicleGrid");
+    const search = document.getElementById("electricSearch").value.toLowerCase().trim();
+    const category = document.getElementById("electricFilter").value;
+
+    const filtered = electricVehicles.filter(vehicle => {
+
+        const searchable = (
+            vehicle.brand + " " +
+            vehicle.model + " " +
+            vehicle.description
+        ).toLowerCase();
+
+        const matchesSearch = searchable.includes(search);
+
+        const matchesCategory =
+            category === "all" || vehicle.category === category;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+
+    document.getElementById("catalogueCount").innerHTML =
+        `Showing <strong>${filtered.length}</strong> of <strong>${electricVehicles.length}</strong> listed models`;
+
+
+    if (filtered.length === 0) {
+
+        grid.innerHTML = `
+            <div class="no-results">
+                <h3>No vehicles found</h3>
+                <p>Try another brand, model or category.</p>
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    grid.innerHTML = filtered.map((vehicle, index) => {
+
+        const folder = `images/electric/${vehicle.folder}`;
+        const details = categoryDetails[vehicle.category];
+
+        const message = encodeURIComponent(
+            `Hello BD23 LION Co Ltd. I am interested in the ${vehicle.brand} ${vehicle.model}. Please send me the available versions, specifications and a quotation.`
+        );
+
+
+        const thumbnails = [1,2,3,4,5,6].map(number => `
+
+            <button
+                type="button"
+                class="electric-thumb ${number === 1 ? "active" : ""}"
+                data-photo="${number}"
+                aria-label="View photo ${number} of ${vehicle.brand} ${vehicle.model}">
+
+                <img
+                    src="${folder}/${number}.jpg"
+                    alt="${vehicle.model} photo ${number}"
+                    onerror="this.parentElement.style.display='none'">
+
+            </button>
+
+        `).join("");
+
+
+        return `
+
+            <article class="electric-card">
+
+                <div class="electric-image-area">
+
+                    <img
+                        class="electric-main-image"
+                        src="${folder}/1.jpg"
+                        alt="${vehicle.brand} ${vehicle.model}"
+                        onerror="
+                            this.style.display='none';
+                            this.nextElementSibling.style.display='flex';
+                        ">
+
+                    <div class="electric-placeholder">
+
+                        <i class="fas ${details.icon}"></i>
+
+                        <strong>${vehicle.brand} ${vehicle.model}</strong>
+
+                        <small>Vehicle photos coming soon</small>
+
+                    </div>
 
                 </div>
 
-                <div class="card-content">
 
-                    <h3>Electric Cars</h3>
+                <div class="electric-gallery">
 
-                    <p>
-                        Modern electric vehicles
-                        designed for comfortable driving.
-                    </p>
+                    ${thumbnails}
 
-                    <a href="contact.html" class="card-link">
-                        Request a Quote →
+                </div>
+
+
+                <div class="electric-info">
+
+                    <span class="electric-badge">
+                        ${details.label}
+                    </span>
+
+                    <h3>${vehicle.brand} ${vehicle.model}</h3>
+
+                    <p>${vehicle.description}</p>
+
+                    <div class="electric-specs">
+                        <span>${vehicle.brand}</span>
+                        <span>China sourcing</span>
+                        <span>${vehicle.category === "car" ? "Passenger vehicle" : "Electric two-wheeler"}</span>
+                    </div>
+
+                    <div class="electric-price">
+                        $${vehicle.price.toLocaleString("en-US")}
+                        <small>Illustrative China-side reference estimate</small>
+                    </div>
+
+                    <a
+                        href="https://wa.me/${whatsappNumber}?text=${message}"
+                        class="electric-quote"
+                        target="_blank"
+                        rel="noopener">
+
+                        <i class="fab fa-whatsapp"></i>
+                        Request a Quote
+
                     </a>
 
                 </div>
 
-            </div>
+            </article>
 
+        `;
 
-            <!-- ELECTRIC MOTORCYCLE -->
+    }).join("");
 
-            <div class="card">
+}
 
-                <div class="card-image">
 
-                    <img src="images/bike4.jpg"
-                         alt="Electric motorcycle">
+// =====================================================
+// CHANGE GALLERY PHOTO
+// =====================================================
 
-                    <span class="card-badge">
-                        E-MOTORCYCLE
-                    </span>
+document.getElementById("electricVehicleGrid").addEventListener("click", function(event) {
 
-                </div>
+    const thumbnail = event.target.closest(".electric-thumb");
 
-                <div class="card-content">
+    if (!thumbnail) return;
 
-                    <h3>Electric Motorcycles</h3>
+    const card = thumbnail.closest(".electric-card");
 
-                    <p>
-                        Efficient electric motorcycles
-                        for convenient transportation.
-                    </p>
+    const mainImage = card.querySelector(".electric-main-image");
+    const placeholder = card.querySelector(".electric-placeholder");
 
-                    <a href="contact.html" class="card-link">
-                        Request a Quote →
-                    </a>
+    const photoNumber = thumbnail.dataset.photo;
 
-                </div>
+    const vehicleName = card.querySelector("h3").textContent;
 
-            </div>
+    const vehicle = electricVehicles.find(item =>
+        `${item.brand} ${item.model}` === vehicleName
+    );
 
+    if (!vehicle) return;
 
-            <!-- ELECTRIC SCOOTER -->
+    mainImage.src = `images/electric/${vehicle.folder}/${photoNumber}.jpg`;
 
-            <div class="card">
+    mainImage.style.display = "block";
+    placeholder.style.display = "none";
 
-                <div class="card-image">
+    mainImage.onerror = function() {
+        mainImage.style.display = "none";
+        placeholder.style.display = "flex";
+    };
 
-                    <img src="images/scooter1.jpg"
-                         alt="Modern electric scooter">
+    card.querySelectorAll(".electric-thumb").forEach(button => {
+        button.classList.remove("active");
+    });
 
-                    <span class="card-badge">
-                        E-SCOOTER
-                    </span>
+    thumbnail.classList.add("active");
 
-                </div>
+});
 
-                <div class="card-content">
 
-                    <h3>Electric Scooters</h3>
+// =====================================================
+// SEARCH AND FILTER
+// =====================================================
 
-                    <p>
-                        Practical electric scooters
-                        for everyday city transportation.
-                    </p>
+document.getElementById("electricSearch").addEventListener(
+    "input",
+    displayElectricVehicles
+);
 
-                    <a href="contact.html" class="card-link">
-                        Request a Quote →
-                    </a>
+document.getElementById("electricFilter").addEventListener(
+    "change",
+    displayElectricVehicles
+);
 
-                </div>
 
-            </div>
+// =====================================================
+// MOBILE NAVIGATION
+// =====================================================
 
-        </div>
+const menuToggle = document.getElementById("menuToggle");
+const mainMenu = document.getElementById("mainMenu");
 
-    </section>
+menuToggle.addEventListener("click", function() {
 
+    const isOpen = mainMenu.classList.toggle("active");
 
-    <!-- CALL TO ACTION -->
+    menuToggle.setAttribute("aria-expanded", isOpen);
 
-    <section class="cta-section">
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
 
-        <div class="cta-content">
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
 
-            <p class="section-tag">
-                MAKE THE ELECTRIC MOVE
-            </p>
+});
 
-            <h2>
-                Ready to Go<br>
-                <span>Electric?</span>
-            </h2>
 
-            <p>
-                Contact LION BD23 and let us help you
-                find the right electric vehicle from China.
-            </p>
+mainMenu.querySelectorAll("a").forEach(link => {
 
-            <div class="cta-buttons">
+    link.addEventListener("click", function() {
 
-                <a href="contact.html" class="btn">
-                    Contact LION BD23
-                </a>
+        mainMenu.classList.remove("active");
 
-                <a href="shipping.html" class="btn btn-outline">
-                    Shipping Information
-                </a>
+        menuToggle.setAttribute("aria-expanded", "false");
 
-            </div>
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
 
-        </div>
+        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
 
-    </section>
+    });
 
+});
 
-    <!-- FOOTER -->
 
-    <footer class="footer">
+// =====================================================
+// START CATALOGUE
+// =====================================================
 
-        <div class="footer-container">
+displayElectricVehicles();
 
-            <div class="footer-brand">
-
-                <h2>
-                    LION <span>BD23</span>
-                </h2>
-
-                <p>
-                    Your trusted connection to vehicles
-                    from China. Motorcycles, cars and
-                    electric vehicles.
-                </p>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Explore</h3>
-
-                <a href="index.html">Home</a>
-
-                <a href="motorcycles.html">Motorcycles</a>
-
-                <a href="cars.html">Cars</a>
-
-                <a href="electric.html">Electric Vehicles</a>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Company</h3>
-
-                <a href="about.html">About Us</a>
-
-                <a href="shipping.html">Shipping</a>
-
-                <a href="contact.html">Contact</a>
-
-            </div>
-
-
-            <div class="footer-contact">
-
-                <h3>China to Rwanda</h3>
-
-                <p>Vehicle sourcing</p>
-
-                <p>Inspection support</p>
-
-                <p>Shipping assistance</p>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                &copy; 2027 LION BD23.
-                All rights reserved.
-            </p>
-
-            <p>
-                Built for global vehicle sourcing.
-            </p>
-
-        </div>
-
-    </footer>
-
-
-    <!-- MOBILE NAVIGATION SCRIPT -->
-
-    <script>
-
-        const menuToggle = document.getElementById("menuToggle");
-
-        const mainMenu = document.getElementById("mainMenu");
-
-        menuToggle.addEventListener("click", function () {
-
-            const isOpen = mainMenu.classList.toggle("active");
-
-            menuToggle.setAttribute("aria-expanded", isOpen);
-
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
-
-            menuToggle.innerHTML = isOpen
-                ? '<i class="fas fa-times"></i>'
-                : '<i class="fas fa-bars"></i>';
-
-        });
-
-
-        mainMenu.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function () {
-
-                mainMenu.classList.remove("active");
-
-                menuToggle.setAttribute("aria-expanded", "false");
-
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
-
-                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-
-            });
-
-        });
-
-    </script>
+</script>
 
 </body>
 </html>
