@@ -1,146 +1,1368 @@
 
-/* =====================================
-   BD23 LION Co Ltd - LIGHT MODE
-===================================== */
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-    transition: background 0.3s ease, color 0.3s ease;
-}
+    <title>LION BD23 | Vehicles from China to Rwanda</title>
 
-body.light-mode {
-    --black: #ffffff;
-    --dark: #f5f5f5;
-    --card: #ffffff;
-    --white: #202020;
-    --gray: #555555;
-    --border: #dddddd;
+    <meta name="description" content="Explore motorcycles, cars and electric vehicles sourced from China. LION BD23 helps customers in Rwanda with vehicle sourcing and shipping assistance.">
 
-    background: #ffffff;
-    color: #202020;
-}
+    <meta name="theme-color" content="#101010">
 
-/* Navigation */
-body.light-mode nav {
-    background: #ffffff;
-    border-bottom: 1px solid #dddddd;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-body.light-mode .logo {
-    color: #202020;
-}
+    <link rel="stylesheet" href="style.css">
 
-body.light-mode nav ul li a {
-    color: #333333;
-}
+    <style>
+        :root {
+            --lion-orange: #ff7300;
+            --lion-dark: #101010;
+            --lion-card: #191919;
+            --lion-light: #f5f5f5;
+            --lion-muted: #aaaaaa;
+        }
 
-body.light-mode .menu-toggle {
-    color: #222222;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-body.light-mode nav ul {
-    background: #ffffff;
-}
+        html {
+            scroll-behavior: smooth;
+        }
 
-/* Main sections */
-body.light-mode .hero,
-body.light-mode .page-hero {
-    background: linear-gradient(120deg, #ffffff, #eeeeee);
-}
+        body {
+            margin: 0;
+            background: var(--lion-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
 
-body.light-mode .why-us {
-    background: #f5f5f5;
-}
+        a {
+            text-decoration: none;
+        }
 
-body.light-mode .cta-section {
-    background: linear-gradient(120deg, #eeeeee, #ffffff);
-}
+        img {
+            display: block;
+            max-width: 100%;
+        }
 
-/* Cards */
-body.light-mode .category-card,
-body.light-mode .card,
-body.light-mode .why-card,
-body.light-mode .process-card,
-body.light-mode .info-card,
-body.light-mode .contact-info,
-body.light-mode .contact-form {
-    background: #ffffff;
-    border-color: #dddddd;
-    color: #222222;
-}
+        /* NAVIGATION */
 
-/* Text */
-body.light-mode p {
-    color: #555555;
-}
+        .home-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            min-height: 82px;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 13, 13, 0.97);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+        }
 
-body.light-mode h1,
-body.light-mode h2,
-body.light-mode h3,
-body.light-mode h4 {
-    color: #222222;
-}
+        .home-logo img {
+            width: 165px;
+            height: 55px;
+            object-fit: contain;
+        }
 
-body.light-mode .section-tag,
-body.light-mode .card-link,
-body.light-mode .category-card a {
-    color: #e56500;
-}
+        .home-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 27px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
 
-/* Contact form */
-body.light-mode .contact-form label {
-    color: #333333;
-}
+        .home-nav ul a {
+            color: #eeeeee;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
 
-body.light-mode .contact-form input,
-body.light-mode .contact-form select,
-body.light-mode .contact-form textarea {
-    background: #ffffff;
-    color: #222222;
-    border-color: #cccccc;
-}
+        .home-nav ul a:hover,
+        .home-nav ul a.current {
+            color: var(--lion-orange);
+        }
 
-/* Footer */
-body.light-mode footer {
-    background: #eeeeee;
-    border-color: #dddddd;
-}
+        .home-nav .nav-contact {
+            padding: 11px 19px;
+            border-radius: 5px;
+            background: var(--lion-orange);
+            color: #111;
+            font-weight: 700;
+        }
 
-body.light-mode .footer-links a,
-body.light-mode .footer-contact a {
-    color: #444444;
-}
+        .home-nav .nav-contact:hover {
+            background: white;
+            color: #111;
+        }
 
-body.light-mode .footer-bottom {
-    border-color: #cccccc;
-}
+        .home-menu-toggle {
+            display: none;
+            border: 1px solid var(--lion-orange);
+            color: var(--lion-orange);
+            background: transparent;
+            border-radius: 5px;
+            padding: 8px 13px;
+            font-size: 23px;
+            cursor: pointer;
+        }
 
-/* Theme switch button */
-.theme-toggle {
-    background: #ff7300;
-    color: #ffffff;
-    border: none;
-    border-radius: 6px;
-    padding: 9px 13px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s;
-}
+        /* HERO */
 
-.theme-toggle:hover {
-    background: #e56500;
-    transform: translateY(-2px);
-}
+        .home-hero {
+            min-height: 660px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 48%, rgba(0,0,0,0.28) 100%),
+                url("images/car1.jpg") center 55% / cover no-repeat;
+        }
 
-/* Smooth colour changes */
-body.light-mode .card,
-body.light-mode .category-card,
-body.light-mode .why-card,
-body.light-mode .process-card,
-body.light-mode .info-card,
-body.light-mode nav,
-body.light-mode footer {
-    transition: background 0.3s ease, color 0.3s ease;
-}
+        .home-hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 150px;
+            background: linear-gradient(transparent, var(--lion-dark));
+        }
 
+        .hero-inner {
+            width: 100%;
+            max-width: 1250px;
+            padding: 95px 7% 120px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--lion-orange);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero-label::before {
+            content: "";
+            width: 35px;
+            height: 2px;
+            background: var(--lion-orange);
+        }
+
+        .hero-inner h1 {
+            max-width: 760px;
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.13;
+            font-weight: 800;
+            margin: 0 0 23px;
+            letter-spacing: -2px;
+        }
+
+        .hero-inner h1 span {
+            color: var(--lion-orange);
+        }
+
+        .hero-inner > p {
+            max-width: 590px;
+            color: #d0d0d0;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 32px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .home-btn {
+            min-height: 49px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 24px;
+            border: 1px solid var(--lion-orange);
+            border-radius: 5px;
+            background: var(--lion-orange);
+            color: #111;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #ffffff;
+            border-color: white;
+            color: #111;
+            transform: translateY(-2px);
+        }
+
+        .home-btn-outline {
+            color: white;
+            background: transparent;
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .home-btn-outline:hover {
+            color: #111;
+        }
+
+        .hero-note {
+            margin-top: 38px;
+            color: #c5c5c5;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-note span {
+            color: var(--lion-orange);
+            margin-right: 7px;
+        }
+
+        /* TRUST STRIP */
+
+        .trust-strip {
+            position: relative;
+            z-index: 3;
+            width: 88%;
+            max-width: 1150px;
+            margin: -42px auto 0;
+            padding: 25px 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: #1a1a1a;
+            border: 1px solid #303030;
+            border-radius: 9px;
+        }
+
+        .trust-item {
+            text-align: center;
+            padding: 5px 10px;
+        }
+
+        .trust-item strong {
+            display: block;
+            color: var(--lion-orange);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .trust-item span {
+            color: #bcbcbc;
+            font-size: 12px;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .home-section {
+            padding: 100px 7%;
+        }
+
+        .section-heading-home {
+            max-width: 680px;
+            margin: 0 auto 48px;
+            text-align: center;
+        }
+
+        .section-heading-home .eyebrow {
+            color: var(--lion-orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading-home h2 {
+            color: white;
+            font-size: clamp(30px, 4vw, 43px);
+            line-height: 1.25;
+            margin: 0 0 15px;
+        }
+
+        .section-heading-home h2 span {
+            color: var(--lion-orange);
+        }
+
+        .section-heading-home p {
+            color: var(--lion-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* VEHICLE CATEGORIES */
+
+        .category-grid-home {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .category-card-home {
+            overflow: hidden;
+            background: var(--lion-card);
+            border: 1px solid #292929;
+            border-radius: 9px;
+            transition: 0.35s;
+        }
+
+        .category-card-home:hover {
+            transform: translateY(-7px);
+            border-color: var(--lion-orange);
+        }
+
+        .category-image-home {
+            height: 230px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-image-home img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card-home:hover img {
+            transform: scale(1.06);
+        }
+
+        .category-image-home::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 45%, rgba(0,0,0,0.75));
+        }
+
+        .category-label-home {
+            position: absolute;
+            z-index: 2;
+            left: 20px;
+            bottom: 16px;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .category-content-home {
+            padding: 24px;
+        }
+
+        .category-content-home h3 {
+            font-size: 20px;
+            margin: 0 0 10px;
+            color: white;
+        }
+
+        .category-content-home p {
+            min-height: 52px;
+            color: #aaaaaa;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 18px;
+        }
+
+        .category-link-home {
+            color: var(--lion-orange);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .category-link-home:hover {
+            color: white;
+        }
+
+        /* FEATURED SHOWCASE */
+
+        .showcase-section {
+            padding: 90px 7%;
+            background: #171717;
+        }
+
+        .showcase-inner {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .showcase-photo {
+            min-height: 370px;
+            overflow: hidden;
+            border-radius: 9px;
+            border: 1px solid #333;
+        }
+
+        .showcase-photo img {
+            width: 100%;
+            height: 100%;
+            min-height: 370px;
+            object-fit: cover;
+        }
+
+        .showcase-copy .eyebrow {
+            color: var(--lion-orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .showcase-copy h2 {
+            color: white;
+            font-size: clamp(30px, 4vw, 42px);
+            line-height: 1.25;
+            margin: 15px 0;
+        }
+
+        .showcase-copy h2 span {
+            color: var(--lion-orange);
+        }
+
+        .showcase-copy p {
+            color: #b5b5b5;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .showcase-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px;
+        }
+
+        .showcase-list li {
+            color: #dedede;
+            font-size: 13px;
+            margin-bottom: 13px;
+        }
+
+        .showcase-list li::before {
+            content: "✓";
+            color: var(--lion-orange);
+            font-weight: 800;
+            margin-right: 11px;
+        }
+
+        /* WHY CHOOSE US */
+
+        .benefits-grid-home {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .benefit-card-home {
+            padding: 27px 22px;
+            background: #191919;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .benefit-card-home:hover {
+            border-color: var(--lion-orange);
+            transform: translateY(-5px);
+        }
+
+        .benefit-number-home {
+            color: var(--lion-orange);
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .benefit-card-home h3 {
+            color: white;
+            font-size: 16px;
+            margin: 0 0 10px;
+        }
+
+        .benefit-card-home p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* IMPORT PROCESS */
+
+        .process-section-home {
+            padding: 90px 7%;
+            background: #171717;
+        }
+
+        .process-grid-home {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .process-card-home {
+            padding: 25px 18px;
+            background: #202020;
+            border: 1px solid #333;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .process-card-home .step {
+            color: var(--lion-orange);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .process-card-home h3 {
+            color: white;
+            font-size: 15px;
+            margin: 15px 0 8px;
+        }
+
+        .process-card-home p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* FINAL CTA */
+
+        .final-cta-home {
+            padding: 85px 7%;
+            text-align: center;
+            background:
+                linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.92)),
+                url("images/car6.jpg") center / cover no-repeat;
+        }
+
+        .final-cta-inner {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .final-cta-inner .eyebrow {
+            color: var(--lion-orange);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .final-cta-inner h2 {
+            color: white;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .final-cta-inner h2 span {
+            color: var(--lion-orange);
+        }
+
+        .final-cta-inner p {
+            color: #c2c2c2;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 27px;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 13px;
+        }
+
+        /* FOOTER */
+
+        .home-footer {
+            padding: 60px 7% 20px;
+            background: #090909;
+            border-top: 1px solid #292929;
+        }
+
+        .footer-grid-home {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 35px;
+        }
+
+        .footer-brand-home img {
+            width: 155px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand-home p,
+        .footer-column-home p {
+            color: #999;
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .footer-column-home h3 {
+            color: white;
+            font-size: 14px;
+            margin: 0 0 18px;
+        }
+
+        .footer-column-home a {
+            display: block;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .footer-column-home a:hover {
+            color: var(--lion-orange);
+        }
+
+        .footer-bottom-home {
+            max-width: 1200px;
+            margin: 35px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #292929;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-home p {
+            color: #777;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        /* WHATSAPP FLOATING LINK */
+
+        .whatsapp-home {
+            position: fixed;
+            z-index: 900;
+            right: 22px;
+            bottom: 22px;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .whatsapp-home:hover {
+            transform: scale(1.08);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .home-nav {
+                padding: 12px 4%;
+            }
+
+            .home-nav ul {
+                gap: 15px;
+            }
+
+            .home-nav ul a {
+                font-size: 11px;
+            }
+
+            .benefits-grid-home {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid-home {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid-home {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .home-nav {
+                min-height: 72px;
+                flex-wrap: wrap;
+            }
+
+            .home-logo img {
+                width: 140px;
+                height: 48px;
+            }
+
+            .home-menu-toggle {
+                display: block;
+            }
+
+            .home-nav ul {
+                display: none;
+                width: 100%;
+                padding: 15px 0 10px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+            }
+
+            .home-nav ul.active {
+                display: flex;
+            }
+
+            .home-nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .home-nav ul a {
+                display: block;
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .home-nav .nav-contact {
+                display: inline-block;
+                margin-top: 5px;
+            }
+
+            .home-hero {
+                min-height: 590px;
+                background-position: 60% center;
+            }
+
+            .hero-inner {
+                padding: 80px 7% 100px;
+            }
+
+            .hero-inner h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-inner > p {
+                font-size: 14px;
+            }
+
+            .trust-strip {
+                width: 90%;
+                grid-template-columns: 1fr;
+                gap: 12px;
+                margin-top: -30px;
+                padding: 20px;
+            }
+
+            .trust-item {
+                border-bottom: 1px solid #333;
+                padding-bottom: 12px;
+            }
+
+            .trust-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+
+            .home-section {
+                padding: 75px 6%;
+            }
+
+            .category-grid-home {
+                grid-template-columns: 1fr;
+            }
+
+            .category-image-home {
+                height: 240px;
+            }
+
+            .showcase-inner {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .showcase-photo,
+            .showcase-photo img {
+                min-height: 250px;
+            }
+
+            .process-grid-home {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .final-cta-home {
+                padding: 70px 6%;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .hero-actions,
+            .final-cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .home-btn {
+                width: 100%;
+            }
+
+            .benefits-grid-home,
+            .process-grid-home,
+            .footer-grid-home {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom-home {
+                flex-direction: column;
+            }
+
+            .whatsapp-home {
+                width: 49px;
+                height: 49px;
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="home-nav">
+
+        <a href="index.html" class="home-logo">
+            <img src="images/logo.jpg" alt="LION BD23 logo">
+        </a>
+
+        <button class="home-menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mainMenu">
+            ☰
+        </button>
+
+        <ul id="mainMenu">
+            <li><a href="index.html" class="current">Home</a></li>
+            <li><a href="motorcycles.html">Motorcycles</a></li>
+            <li><a href="cars.html">Cars</a></li>
+            <li><a href="electric.html">Electric</a></li>
+            <li><a href="shipping.html">Shipping</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="nav-contact">Contact Us</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <header class="home-hero">
+
+        <div class="hero-inner">
+
+            <div class="hero-label">CHINA TO RWANDA</div>
+
+            <h1>
+                YOUR NEXT VEHICLE.<br>
+                <span>YOUR NEXT JOURNEY.</span>
+            </h1>
+
+            <p>
+                Discover motorcycles, cars and electric vehicles
+                sourced from China. LION BD23 helps you explore
+                your options and arrange your vehicle import journey
+                to Rwanda.
+            </p>
+
+            <div class="hero-actions">
+                <a href="cars.html" class="home-btn">
+                    Explore Vehicles →
+                </a>
+
+                <a href="contact.html" class="home-btn home-btn-outline">
+                    Request a Quote
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <span>●</span> VEHICLE SOURCING &nbsp; | &nbsp;
+                SHIPPING ASSISTANCE &nbsp; | &nbsp; RWANDA
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- TRUST STRIP -->
+    <section class="trust-strip">
+
+        <div class="trust-item">
+            <strong>01 — EXPLORE</strong>
+            <span>Browse vehicle categories</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>02 — SOURCE</strong>
+            <span>Find a vehicle that suits you</span>
+        </div>
+
+        <div class="trust-item">
+            <strong>03 — SHIP</strong>
+            <span>Get assistance with shipping</span>
+        </div>
+
+    </section>
+
+
+    <!-- VEHICLE CATEGORIES -->
+    <section class="home-section" id="vehicles">
+
+        <div class="section-heading-home">
+            <div class="eyebrow">EXPLORE OUR COLLECTION</div>
+
+            <h2>
+                Find Your Next <span>Vehicle</span>
+            </h2>
+
+            <p>
+                Explore different vehicle categories and discover
+                options available through our China sourcing service.
+            </p>
+        </div>
+
+
+        <div class="category-grid-home">
+
+            <!-- MOTORCYCLES -->
+            <article class="category-card-home">
+
+                <div class="category-image-home">
+                    <img src="images/hero-bike.jpg"
+                         alt="Motorcycle collection">
+                    <span class="category-label-home">TWO WHEELS. BIG POSSIBILITIES.</span>
+                </div>
+
+                <div class="category-content-home">
+                    <h3>Motorcycles</h3>
+
+                    <p>
+                        Sport bikes, touring motorcycles, scooters
+                        and more for different riding needs.
+                    </p>
+
+                    <a href="motorcycles.html" class="category-link-home">
+                        EXPLORE MOTORCYCLES →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- CARS -->
+            <article class="category-card-home">
+
+                <div class="category-image-home">
+                    <img src="images/car2.jpg"
+                         alt="Cars and SUVs">
+                    <span class="category-label-home">COMFORT. STYLE. PERFORMANCE.</span>
+                </div>
+
+                <div class="category-content-home">
+                    <h3>Cars & SUVs</h3>
+
+                    <p>
+                        Explore family vehicles, SUVs, sedans,
+                        luxury cars and more.
+                    </p>
+
+                    <a href="cars.html" class="category-link-home">
+                        EXPLORE CARS →
+                    </a>
+                </div>
+
+            </article>
+
+
+            <!-- ELECTRIC VEHICLES -->
+            <article class="category-card-home">
+
+                <div class="category-image-home">
+                    <img src="images/car6.jpg"
+                         alt="Electric vehicle">
+                    <span class="category-label-home">A NEW WAY TO MOVE.</span>
+                </div>
+
+                <div class="category-content-home">
+                    <h3>Electric Vehicles</h3>
+
+                    <p>
+                        Discover electric cars, motorcycles,
+                        scooters and modern mobility options.
+                    </p>
+
+                    <a href="electric.html" class="category-link-home">
+                        EXPLORE ELECTRIC →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOURCING SHOWCASE -->
+    <section class="showcase-section">
+
+        <div class="showcase-inner">
+
+            <div class="showcase-photo">
+                <img src="images/car1.jpg"
+                     alt="Vehicle available for sourcing from China">
+            </div>
+
+            <div class="showcase-copy">
+
+                <div class="eyebrow">YOUR VEHICLE SOURCING PARTNER</div>
+
+                <h2>
+                    From China<br>
+                    <span>To Rwanda.</span>
+                </h2>
+
+                <p>
+                    Finding the right vehicle should be simple.
+                    Tell us what you want, explore your options
+                    and contact LION BD23 for help with the
+                    sourcing and shipping process.
+                </p>
+
+                <ul class="showcase-list">
+                    <li>Explore different vehicle options.</li>
+                    <li>Ask about vehicle prices and specifications.</li>
+                    <li>Get assistance with inspection arrangements.</li>
+                    <li>Learn about shipping from China to Rwanda.</li>
+                </ul>
+
+                <a href="shipping.html" class="home-btn">
+                    HOW SHIPPING WORKS →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="home-section">
+
+        <div class="section-heading-home">
+            <div class="eyebrow">WHY LION BD23</div>
+
+            <h2>
+                A Simpler Way to <span>Source Vehicles</span>
+            </h2>
+
+            <p>
+                We aim to make your vehicle sourcing journey
+                clear, convenient and straightforward.
+            </p>
+        </div>
+
+
+        <div class="benefits-grid-home">
+
+            <article class="benefit-card-home">
+                <div class="benefit-number-home">01</div>
+                <h3>Vehicle Selection</h3>
+                <p>
+                    Explore different models and categories
+                    to find a vehicle that matches your needs.
+                </p>
+            </article>
+
+            <article class="benefit-card-home">
+                <div class="benefit-number-home">02</div>
+                <h3>Price Enquiries</h3>
+                <p>
+                    Contact us to ask about vehicle pricing,
+                    specifications and sourcing options.
+                </p>
+            </article>
+
+            <article class="benefit-card-home">
+                <div class="benefit-number-home">03</div>
+                <h3>Shipping Assistance</h3>
+                <p>
+                    Get guidance about the process of
+                    arranging vehicle shipping from China.
+                </p>
+            </article>
+
+            <article class="benefit-card-home">
+                <div class="benefit-number-home">04</div>
+                <h3>Customer Support</h3>
+                <p>
+                    Contact our team with your questions
+                    throughout your sourcing journey.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="process-section-home">
+
+        <div class="section-heading-home">
+            <div class="eyebrow">OUR PROCESS</div>
+
+            <h2>
+                China <span>To Rwanda</span>
+            </h2>
+
+            <p>
+                Here is a simple overview of how the vehicle
+                sourcing and shipping journey can work.
+            </p>
+        </div>
+
+
+        <div class="process-grid-home">
+
+            <article class="process-card-home">
+                <div class="step">01</div>
+                <h3>Choose</h3>
+                <p>
+                    Browse our catalogues and select
+                    the vehicle you are interested in.
+                </p>
+            </article>
+
+            <article class="process-card-home">
+                <div class="step">02</div>
+                <h3>Enquire</h3>
+                <p>
+                    Contact us to discuss pricing,
+                    specifications and availability.
+                </p>
+            </article>
+
+            <article class="process-card-home">
+                <div class="step">03</div>
+                <h3>Confirm</h3>
+                <p>
+                    Review the details and discuss
+                    the sourcing arrangements.
+                </p>
+            </article>
+
+            <article class="process-card-home">
+                <div class="step">04</div>
+                <h3>Shipping</h3>
+                <p>
+                    Discuss shipping arrangements
+                    for the journey to Rwanda.
+                </p>
+            </article>
+
+            <article class="process-card-home">
+                <div class="step">05</div>
+                <h3>Arrival</h3>
+                <p>
+                    Follow the arrival and import
+                    procedures for your vehicle.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="final-cta-home">
+
+        <div class="final-cta-inner">
+
+            <div class="eyebrow">LET'S FIND YOUR NEXT VEHICLE</div>
+
+            <h2>
+                Your Next Vehicle<br>
+                <span>Starts Here.</span>
+            </h2>
+
+            <p>
+                Have a particular motorcycle, car or electric
+                vehicle in mind? Contact LION BD23 and tell us
+                what you are looking for.
+            </p>
+
+            <div class="final-cta-buttons">
+                <a href="contact.html" class="home-btn">
+                    CONTACT LION BD23
+                </a>
+
+                <a href="shipping.html"
+                   class="home-btn home-btn-outline">
+                    SHIPPING INFORMATION
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+
+        <div class="footer-grid-home">
+
+            <div class="footer-brand-home">
+
+                <img src="images/logo.jpg" alt="LION BD23">
+
+                <p>
+                    Your connection to motorcycles, cars and
+                    electric vehicles sourced from China,
+                    with shipping assistance to Rwanda.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column-home">
+                <h3>Explore</h3>
+
+                <a href="index.html">Home</a>
+                <a href="motorcycles.html">Motorcycles</a>
+                <a href="cars.html">Cars</a>
+                <a href="electric.html">Electric Vehicles</a>
+            </div>
+
+
+            <div class="footer-column-home">
+                <h3>Company</h3>
+
+                <a href="about.html">About Us</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+
+
+            <div class="footer-column-home">
+                <h3>Get In Touch</h3>
+
+                <p>Rwanda</p>
+                <p>WhatsApp: +250 786 704 111</p>
+
+                <a href="mailto:byumalionseau@gmail.com">
+                    Email LION BD23
+                </a>
+
+                <a href="https://wa.me/250786704111"
+                   target="_blank"
+                   rel="noopener">
+                    Chat on WhatsApp →
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom-home">
+
+            <p>
+                &copy; 2027 LION BD23. All rights reserved.
+            </p>
+
+            <p>
+                Vehicle sourcing | China to Rwanda
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a class="whatsapp-home"
+       href="https://wa.me/250786704111"
+       target="_blank"
+       rel="noopener"
+       aria-label="Contact LION BD23 on WhatsApp">
+        W
+    </a>
+
+
+    <!-- MOBILE NAVIGATION SCRIPT -->
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const mainMenu = document.getElementById("mainMenu");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = mainMenu.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
+
+        mainMenu.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainMenu.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                menuToggle.textContent = "☰";
+            });
+        });
+    </script>
+
+</body>
+</html>
