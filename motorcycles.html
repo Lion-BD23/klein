@@ -5,12 +5,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Motorcycles | BD23 LION Co Ltd</title>
+  <meta name="description" content="Explore motorcycles sourced from China with vehicle galleries, technical specifications and reference prices at BD23 LION Co Ltd.">
   <link rel="stylesheet" href="style.css">
 
   <style>
     .motorcycle-page {
       width: 92%;
-      max-width: 1200px;
+      max-width: 1250px;
       margin: auto;
       padding: 65px 0;
     }
@@ -79,6 +80,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
+      align-items: start;
     }
 
     .bike-card {
@@ -90,11 +92,11 @@
     }
 
     .bike-card:hover {
-      transform: translateY(-4px);
       border-color: #ff7300;
+      transform: translateY(-3px);
     }
 
-    /* MOTORCYCLE IMAGE GALLERY */
+    /* PHOTO GALLERY */
 
     .bike-gallery {
       padding: 12px 12px 0;
@@ -103,7 +105,7 @@
 
     .bike-main-photo {
       position: relative;
-      height: 190px;
+      height: 210px;
       background: #292929;
       border-radius: 7px;
       overflow: hidden;
@@ -119,14 +121,14 @@
     .bike-photo-placeholder {
       position: absolute;
       inset: 0;
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
-      color: #888;
-      font-size: 12px;
-      letter-spacing: 1px;
+      color: #aaa;
+      font-size: 13px;
       text-align: center;
-      padding: 10px;
+      padding: 15px;
+      line-height: 1.7;
     }
 
     .bike-thumbnails {
@@ -138,7 +140,7 @@
 
     .bike-thumb {
       position: relative;
-      height: 43px;
+      height: 48px;
       min-width: 0;
       padding: 0;
       border: 1px solid #444;
@@ -147,12 +149,11 @@
       color: #aaa;
       overflow: hidden;
       cursor: pointer;
-      font-size: 10px;
     }
 
     .bike-thumb.active,
     .bike-thumb:hover {
-      border-color: #ff7300;
+      border: 2px solid #ff7300;
     }
 
     .bike-thumb img {
@@ -168,9 +169,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #292929;
+      font-size: 12px;
     }
 
-    /* MOTORCYCLE DETAILS */
+    /* VEHICLE INFORMATION */
 
     .bike-info {
       padding: 17px;
@@ -185,7 +188,7 @@
     }
 
     .bike-info h3 {
-      font-size: 18px;
+      font-size: 19px;
       margin: 8px 0 12px;
     }
 
@@ -204,7 +207,7 @@
     .bike-specs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 11px;
       border-top: 1px solid #333;
       padding-top: 13px;
     }
@@ -231,12 +234,78 @@
       margin-top: 13px;
     }
 
+    /* FULL SPECIFICATIONS */
+
+    .bike-full-specs {
+      margin-top: 15px;
+      border-top: 1px solid #393939;
+      padding-top: 12px;
+    }
+
+    .bike-full-specs summary {
+      color: #ff8a26;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 5px 0;
+      list-style-position: inside;
+    }
+
+    .bike-full-specs summary:hover {
+      color: #ffb16f;
+    }
+
+    .bike-full-specs[open] summary {
+      margin-bottom: 12px;
+    }
+
+    .spec-section-title {
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      margin: 13px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #393939;
+    }
+
+    .full-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #292929;
+      font-size: 12px;
+    }
+
+    .full-spec-row span:first-child {
+      color: #aaa;
+    }
+
+    .full-spec-row strong {
+      color: #eee;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .spec-unverified {
+      color: #e9a86f !important;
+      font-style: italic;
+    }
+
+    .spec-note {
+      color: #999;
+      font-size: 11px;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
     .bike-btn {
       display: block;
       text-align: center;
       background: #ff7300;
       color: white;
-      padding: 11px;
+      padding: 12px;
       border-radius: 6px;
       text-decoration: none;
       margin-top: 16px;
@@ -280,23 +349,33 @@
       .bike-tools input {
         grid-column: auto;
       }
+
+      .bike-main-photo {
+        height: 230px;
+      }
     }
   </style>
 </head>
 
 <body>
 
+  <!-- NAVIGATION -->
   <nav>
     <div class="logo">
       <img src="images/logo.jpg" class="lg" alt="BD23 LION Co Ltd Logo">
       BD23 LION Co Ltd
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+      ☰
+    </button>
 
     <ul id="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="motorcycles.html">Motorcycle</a></li>
+      <li><a href="motorcycles.html" aria-current="page">Motorcycles</a></li>
       <li><a href="cars.html">Cars</a></li>
       <li><a href="electric.html">Electric</a></li>
       <li><a href="shipping.html">Shipping</a></li>
@@ -309,28 +388,40 @@
 
     <section class="motorcycle-heading">
       <h1>Premium <span>Motorcycles</span></h1>
+
       <p>
-        Explore our collection of motorcycle models from Chinese manufacturers.
-        Find your preferred motorcycle and request a quotation from BD23 LION Co Ltd.
+        Explore motorcycle models from Chinese manufacturers.
+        Compare vehicle details, view photographs and request
+        a quotation from BD23 LION Co Ltd.
       </p>
     </section>
 
     <div class="price-note">
       <strong>Reference prices in USD:</strong>
-      These are illustrative China-side planning prices, not verified current
-      dealer offers. Actual prices depend on model year, version and supplier.
-      Shipping and import charges are not included.
+      These are illustrative China-side planning prices, not
+      verified current dealer offers. Actual prices depend on
+      model year, version and supplier. Shipping, insurance,
+      customs and import charges are not included.
     </div>
 
+    <div class="price-note">
+      <strong>Technical information:</strong>
+      Engine capacities shown are carried over from our existing
+      catalogue and should be checked against the exact version.
+      Other technical figures will be added when verified against
+      manufacturer or supplier documentation.
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
     <div class="bike-tools">
+
       <input
         type="search"
         id="bikeSearch"
         placeholder="Search motorcycle or brand..."
-        oninput="filterBikes()"
       >
 
-      <select id="bikeCategory" onchange="filterBikes()">
+      <select id="bikeCategory">
         <option value="All">All Categories</option>
         <option value="Sport">Sport</option>
         <option value="Street">Street</option>
@@ -341,9 +432,10 @@
         <option value="Off-road">Off-road</option>
       </select>
 
-      <select id="bikeBrand" onchange="filterBikes()">
+      <select id="bikeBrand">
         <option value="All">All Brands</option>
       </select>
+
     </div>
 
     <p class="bike-count" id="bikeCount"></p>
@@ -352,14 +444,20 @@
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <p>© 2027 BD23 LION Co Ltd. All Rights Reserved.</p>
-    <p>China to Rwanda | Your Vehicle, Our Priority.</p>
+    <p>China to Africa | Your Vehicle, Our Priority.</p>
   </footer>
 
   <script>
 
-    // [Brand, Model, Category, Engine CC, Reference Price USD]
+    /*
+      DATA FORMAT:
+      Brand, Model, Category, Engine CC, Reference Price USD
+
+      Existing catalogue entries and prices are preserved.
+    */
 
     const motorcycles = [
 
@@ -499,7 +597,8 @@
     const bikeCount = document.getElementById("bikeCount");
     const brandSelect = document.getElementById("bikeBrand");
 
-    // Automatically add all brands to the brand filter.
+    // Create the brand filter automatically.
+
     const brands = [...new Set(motorcycles.map(bike => bike[0]))];
 
     brands.forEach(brand => {
@@ -509,14 +608,40 @@
       brandSelect.appendChild(option);
     });
 
-    // DISPLAY MOTORCYCLES AND THEIR SIX-PICTURE GALLERIES
+
+    // Create a safe folder name for each motorcycle.
+
+    function getFolderName(brand, model) {
+      return (brand + "-" + model)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    }
+
+
+    // Create a technical specification row.
+
+    function specRow(label, value, verified = false) {
+      return `
+        <div class="full-spec-row">
+          <span>${label}</span>
+          <strong class="${verified ? "" : "spec-unverified"}">
+            ${value}
+          </strong>
+        </div>
+      `;
+    }
+
+
+    // Display the motorcycle cards.
 
     function displayBikes(list) {
+
       bikeGrid.innerHTML = "";
 
       bikeCount.textContent =
-        "Showing " + list.length + " motorcycles out of " +
-        motorcycles.length;
+        "Showing " + list.length +
+        " motorcycles out of " + motorcycles.length;
 
       if (list.length === 0) {
         bikeGrid.innerHTML =
@@ -525,73 +650,67 @@
       }
 
       list.forEach(bike => {
+
         const [brand, model, category, cc, price] = bike;
+
+        const folderName = getFolderName(brand, model);
+        const imageFolder = `images/motorcycles/${folderName}`;
 
         const card = document.createElement("article");
         card.className = "bike-card";
 
-        // Automatically create a folder name from brand and model.
-        // Example: CFMOTO 450SR becomes cfmoto-450sr.
-        const folderName = (brand + "-" + model)
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "");
+        card.innerHTML = `
 
-        const imageFolder = `images/motorcycles/${folderName}`;
-        const mainImageId = `main-${folderName}`;
-        const placeholderId = `placeholder-${folderName}`;
+          <!-- SIX-PICTURE GALLERY -->
 
-        // Create six thumbnail spaces automatically.
-        const galleryHTML = `
           <div class="bike-gallery">
 
             <div class="bike-main-photo">
 
               <img
-                id="${mainImageId}"
+                class="bike-main-image"
                 src="${imageFolder}/1.jpg"
-                alt="${brand} ${model} motorcycle photo 1"
-                onerror="this.style.display='none'; document.getElementById('${placeholderId}').style.display='flex';"
+                alt="${brand} ${model}"
               >
 
-              <div
-                class="bike-photo-placeholder"
-                id="${placeholderId}"
-              >
-                ${brand} ${model} — Photos coming soon
+              <div class="bike-photo-placeholder">
+                <div>
+                  <strong>${brand} ${model}</strong><br>
+                  Motorcycle photos coming soon<br>
+                  Upload pictures 1.jpg to 6.jpg
+                </div>
               </div>
 
             </div>
 
             <div class="bike-thumbnails">
 
-              ${[1, 2, 3, 4, 5, 6].map(number => `
+              ${[1,2,3,4,5,6].map(number => `
+
                 <button
                   type="button"
                   class="bike-thumb ${number === 1 ? "active" : ""}"
-                  onclick="changeBikePhoto('${folderName}', ${number}, this)"
-                  aria-label="Show ${brand} ${model} photo ${number}"
+                  data-photo="${number}"
+                  aria-label="Show photo ${number}"
                 >
 
                   <img
                     src="${imageFolder}/${number}.jpg"
                     alt=""
-                    onload="this.nextElementSibling.style.display='none'"
-                    onerror="this.style.display='none'"
                   >
 
                   <span>${number}</span>
 
                 </button>
+
               `).join("")}
 
             </div>
 
           </div>
-        `;
 
-        card.innerHTML = `
-          ${galleryHTML}
+
+          <!-- MOTORCYCLE INFORMATION -->
 
           <div class="bike-info">
 
@@ -604,34 +723,87 @@
             </div>
 
             <div class="bike-price-label">
-              Reference price · USD
+              Illustrative China-side reference price · USD
             </div>
 
             <div class="bike-specs">
 
               <div class="bike-spec">
                 Engine capacity
-                <strong>${cc} cc</strong>
+                <strong>${cc} cc*</strong>
               </div>
 
               <div class="bike-spec">
-                Fuel
+                Fuel type
                 <strong>Petrol</strong>
-              </div>
-
-              <div class="bike-spec">
-                Engine type
-                <strong>4-stroke (typical)</strong>
-              </div>
-
-              <div class="bike-spec">
-                Transmission
-                <strong>Confirm version</strong>
               </div>
 
             </div>
 
             <span class="bike-category">${category}</span>
+
+
+            <!-- EXPANDABLE TECHNICAL SPECIFICATIONS -->
+
+            <details class="bike-full-specs">
+
+              <summary>View Full Technical Specifications</summary>
+
+              <div class="spec-section-title">
+                Engine & Performance
+              </div>
+
+              ${specRow("Engine capacity", cc + " cc*", true)}
+              ${specRow("Engine configuration", "Confirm exact version")}
+              ${specRow("Engine cooling", "Confirm exact version")}
+              ${specRow("Maximum power", "Awaiting verification")}
+              ${specRow("Maximum torque", "Awaiting verification")}
+              ${specRow("Maximum speed", "Awaiting verification")}
+
+              <div class="spec-section-title">
+                Fuel & Transmission
+              </div>
+
+              ${specRow("Fuel type", "Petrol", true)}
+              ${specRow("Fuel tank capacity", "Awaiting verification")}
+              ${specRow("Fuel consumption", "Awaiting verification")}
+              ${specRow("Transmission", "Confirm exact version")}
+              ${specRow("Clutch", "Confirm exact version")}
+              ${specRow("Engine oil specification", "Follow manufacturer's manual")}
+
+              <div class="spec-section-title">
+                Dimensions & Weight
+              </div>
+
+              ${specRow("Vehicle length", "Awaiting verification")}
+              ${specRow("Vehicle width", "Awaiting verification")}
+              ${specRow("Vehicle height", "Awaiting verification")}
+              ${specRow("Dry / curb weight", "Awaiting verification")}
+              ${specRow("Seat height", "Awaiting verification")}
+              ${specRow("Ground clearance", "Awaiting verification")}
+
+              <div class="spec-section-title">
+                Wheels, Suspension & Brakes
+              </div>
+
+              ${specRow("Front suspension", "Confirm exact version")}
+              ${specRow("Rear suspension", "Confirm exact version")}
+              ${specRow("Front brake", "Confirm exact version")}
+              ${specRow("Rear brake", "Confirm exact version")}
+              ${specRow("Front tyre", "Confirm exact version")}
+              ${specRow("Rear tyre", "Confirm exact version")}
+
+              <p class="spec-note">
+                * Engine capacity is the preliminary catalogue
+                figure and must be checked against the exact
+                model year and market version. Specifications
+                marked as awaiting verification are not confirmed
+                supplier specifications. Contact us for exact
+                model documentation.
+              </p>
+
+            </details>
+
 
             <a
               class="bike-btn"
@@ -644,42 +816,77 @@
         `;
 
         bikeGrid.appendChild(card);
+
+
+        // MAIN IMAGE AND THUMBNAIL FUNCTIONALITY
+
+        const mainImage = card.querySelector(".bike-main-image");
+        const placeholder = card.querySelector(".bike-photo-placeholder");
+        const thumbnails = card.querySelectorAll(".bike-thumb");
+
+        function showPlaceholder() {
+          mainImage.style.display = "none";
+          placeholder.style.display = "flex";
+        }
+
+        function showMainImage() {
+          mainImage.style.display = "block";
+          placeholder.style.display = "none";
+        }
+
+        mainImage.onload = showMainImage;
+        mainImage.onerror = showPlaceholder;
+
+        if (mainImage.complete) {
+          if (mainImage.naturalWidth > 0) {
+            showMainImage();
+          } else {
+            showPlaceholder();
+          }
+        }
+
+        thumbnails.forEach(button => {
+
+          const thumbnailImage = button.querySelector("img");
+          const thumbnailNumber = button.querySelector("span");
+
+          thumbnailImage.onload = function () {
+            thumbnailNumber.style.display = "none";
+          };
+
+          thumbnailImage.onerror = function () {
+            thumbnailImage.style.display = "none";
+            thumbnailNumber.style.display = "flex";
+          };
+
+          if (thumbnailImage.complete && thumbnailImage.naturalWidth > 0) {
+            thumbnailNumber.style.display = "none";
+          }
+
+          button.addEventListener("click", function () {
+
+            const photoNumber = button.dataset.photo;
+
+            mainImage.src =
+              `${imageFolder}/${photoNumber}.jpg`;
+
+            mainImage.alt =
+              `${brand} ${model} photo ${photoNumber}`;
+
+            thumbnails.forEach(thumb => {
+              thumb.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+          });
+
+        });
+
       });
+
     }
 
-    // CHANGE THE LARGE PHOTO WHEN A THUMBNAIL IS CLICKED.
-
-    function changeBikePhoto(folderName, photoNumber, button) {
-
-      const mainImage = document.getElementById(`main-${folderName}`);
-      const placeholder = document.getElementById(`placeholder-${folderName}`);
-
-      const imagePath =
-        `images/motorcycles/${folderName}/${photoNumber}.jpg`;
-
-      mainImage.style.display = "block";
-      placeholder.style.display = "none";
-
-      mainImage.src = imagePath;
-
-      mainImage.alt =
-        `${folderName.replace(/-/g, " ")} photo ${photoNumber}`;
-
-      mainImage.onerror = function () {
-        this.style.display = "none";
-        placeholder.textContent = "Photo coming soon";
-        placeholder.style.display = "flex";
-      };
-
-      // Highlight the selected thumbnail.
-      const gallery = button.parentElement;
-
-      gallery.querySelectorAll(".bike-thumb").forEach(thumb => {
-        thumb.classList.remove("active");
-      });
-
-      button.classList.add("active");
-    }
 
     // SEARCH AND FILTER MOTORCYCLES.
 
@@ -690,8 +897,11 @@
         .value.toLowerCase()
         .trim();
 
-      const category = document.getElementById("bikeCategory").value;
-      const brand = document.getElementById("bikeBrand").value;
+      const category =
+        document.getElementById("bikeCategory").value;
+
+      const brand =
+        document.getElementById("bikeBrand").value;
 
       const filtered = motorcycles.filter(bike => {
 
@@ -706,18 +916,50 @@
           brand === "All" || bike[0] === brand;
 
         return matchesSearch && matchesCategory && matchesBrand;
+
       });
 
       displayBikes(filtered);
+
     }
 
-    // MOBILE MENU.
 
-    function toggleMenu() {
-      document.getElementById("nav-links").classList.toggle("active");
-    }
+    // CONNECT SEARCH AND FILTER CONTROLS.
 
-    // SHOW ALL MOTORCYCLES WHEN THE PAGE OPENS.
+    document.getElementById("bikeSearch")
+      .addEventListener("input", filterBikes);
+
+    document.getElementById("bikeCategory")
+      .addEventListener("change", filterBikes);
+
+    document.getElementById("bikeBrand")
+      .addEventListener("change", filterBikes);
+
+
+    // MOBILE NAVIGATION.
+
+    const menuToggle =
+      document.getElementById("menuToggle");
+
+    const navLinks =
+      document.getElementById("nav-links");
+
+    menuToggle.addEventListener("click", function () {
+
+      navLinks.classList.toggle("active");
+
+      const expanded =
+        navLinks.classList.contains("active");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        expanded
+      );
+
+    });
+
+
+    // DISPLAY ALL MOTORCYCLES.
 
     displayBikes(motorcycles);
 
