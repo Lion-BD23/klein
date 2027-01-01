@@ -1,83 +1,155 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Lion BD23</title>
-    <link rel="stylesheet" href="style.css" class="">
+
+    <title>About Us | LION BD23 Auto Dealership</title>
+
+    <meta name="description" content="Learn about LION BD23, connecting customers in Rwanda with motorcycles, cars and electric vehicles sourced from China.">
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-     <nav>
+
+    <!-- Navigation -->
+    <nav>
         <div class="logo">
-          <img src=".../images/logo.jpg" class="lg">Lion-BD23
-    </div>
-           
-        <ul>
-          <li> <a href="index.html">Home</a></li>
-           <li>  <a href="motorcycles.html">Motorcycles</a></li>
-            <li>  <a href="cars.html">Cars</a></li>
-            <li>  <a href="electric.html" >Electric</a></li>
+            <img src="images/logo.jpg" class="lg" alt="LION BD23 Logo">
+            <span>LION-BD23</span>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <ul id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="motorcycles.html">Motorcycles</a></li>
+            <li><a href="cars.html">Cars</a></li>
+            <li><a href="electric.html">Electric</a></li>
             <li><a href="shipping.html">Shipping</a></li>
-               <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
+
+    <!-- Hero Section -->
     <section class="hero">
         <div class="hero-text">
             <h1>ABOUT LION BD23</h1>
-            <p>Connecting costomers in Rwanda with quality vehicles from  China.</p>
-        </div>
-    </section>
-    <section class="products">
-        <h2>
-            Our Story
-        </h2>
-        <p style="max-width: 800px;
-                  margin: auto;
-                  text-align: center;
-                  color: #ccc;
-                  line-height: 1.8;">Lion BD23 is a Vehicle sourcing and export business focused on connecting 
-                  customers with motorcycles, cars and  electric vehicles from  China.
-                  We aim to make the  Vehicle purchasing process simple,  transparent and reliable.
-    </p>
-    </section>
-    <section class="categories">
-        <h2>Why Choose Lion BD23?</h2>
-        <div class="category-grid">
-            <div class="category-card">
-                <h3>Quality</h3>
-                <p>We focus on helping customers find vehicles that match their needs and budget.</p>
-            </div>
-              <div class="category-card">
-                <h3>Competitive Prices</h3>
-                <p>We source vehicles directly from the Chinese market to provide competitive options.</p>
-            </div>
-                  <div class="category-card">
-                <h3>Shipping Support</h3>
-                <p>We help  coordinate the process of getting your Vehicle from China toward Rwanda.</p>
-            </div>
-                  <div class="category-card">
-                <h3>customer Support</h3>
-                <p>We stay in communication with customers throughout the purchasing process.</p>
-            </div>
-        </div>
 
+            <p>
+                Connecting customers in Rwanda with quality
+                vehicles sourced from China.
+            </p>
+
+            <a href="contact.html" class="btn">Get in Touch</a>
+        </div>
     </section>
+
+    <!-- Our Story -->
     <section class="products">
-        <h2>Our Mission</h2>
-        <p style="max-width: 800px;
-                  margin: auto;
-                  text-align: centerc;
-                  color: #ccc;
-                  line-height: 1.8;"> Our mission is to make vehicle sourcing from China easier for
-                    customers in Rwanda by providing access to different vehicle options, clear communication and dependable service.
+        <h2>Our Story</h2>
+
+        <p style="max-width: 800px; margin: auto; text-align: center; color: #ccc; line-height: 1.8;">
+            LION BD23 is a vehicle sourcing and export business
+            focused on connecting customers in Rwanda with
+            motorcycles, cars and electric vehicles from China.
+
+            We aim to make the vehicle purchasing process
+            simple, transparent and reliable by helping
+            customers explore different vehicle options
+            and understand the sourcing process.
         </p>
     </section>
+
+    <!-- Why Choose Us -->
+    <section class="categories">
+        <h2>Why Choose LION BD23?</h2>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <h3>Quality</h3>
+                <p>
+                    We focus on helping customers find vehicles
+                    that match their needs and budget.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <h3>Competitive Prices</h3>
+                <p>
+                    We source vehicles from the Chinese market
+                    to provide customers with competitive options.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <h3>Shipping Support</h3>
+                <p>
+                    We help coordinate the process of transporting
+                    vehicles from China to Rwanda.
+                </p>
+            </div>
+
+            <div class="category-card">
+                <h3>Customer Support</h3>
+                <p>
+                    We maintain communication with customers
+                    throughout the vehicle purchasing process.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Our Mission -->
+    <section class="products">
+        <h2>Our Mission</h2>
+
+        <p style="max-width: 800px; margin: auto; text-align: center; color: #ccc; line-height: 1.8;">
+            Our mission is to make vehicle sourcing from China
+            easier for customers in Rwanda by providing access
+            to different vehicle options, clear communication
+            and dependable service.
+        </p>
+    </section>
+
+    <!-- Call to Action -->
     <section class="products">
         <h2>Looking for Your Next Vehicle?</h2>
-        <div style="text-align:center;
-                    margin-top:30px ;">
-                    <a href="contact.html" class="btn">Contact Lion BD23</a></div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="contact.html" class="btn">
+                Contact LION BD23
+            </a>
+        </div>
     </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2027 LION BD23 Auto Dealership. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Mobile Navigation -->
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+
+            const isExpanded = navLinks.classList.contains("active");
+
+            menuToggle.setAttribute("aria-expanded", isExpanded);
+        });
+    </script>
+
 </body>
 </html>
