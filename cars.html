@@ -2,131 +2,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cars | Lion-BD23 Auto Dealership</title>
-    <meta name="description" content="Discover quality cars and SUVs sourced from China and delivered safely to Rwanda.">
+<title>Cars | LION BD23 Auto Dealership</title>
+<meta name="description" content="Explore cars and SUVs for African markets, sourced from China by LION BD23 and delivered to Rwanda.">
 
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+.car-catalogue {
+  width: 92%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 55px 0;
+}
+
+.catalogue-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.catalogue-heading h2 span {
+  color: #ff7300;
+}
+
+.catalogue-heading p {
+  color: #aaa;
+  line-height: 1.7;
+}
+
+.price-note {
+  background: #21170f;
+  border: 1px solid #754016;
+  color: #f4c39d;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 25px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.car-tools {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.car-tools input,
+.car-tools select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #444;
+  border-radius: 7px;
+  background: #171717;
+  color: white;
+  font: inherit;
+  outline: none;
+}
+
+.car-tools input:focus,
+.car-tools select:focus {
+  border-color: #ff7300;
+}
+
+.car-count {
+  color: #aaa;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.car-item {
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.car-item:hover {
+  transform: translateY(-4px);
+  border-color: #ff7300;
+}
+
+.car-gallery {
+  background: #222;
+}
+
+.car-main-photo {
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+  background: #252525;
+}
+
+.car-main-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.photo-placeholder {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  padding: 15px;
+}
+
+.photo-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  padding: 5px;
+}
+
+.photo-thumbnails button {
+  height: 43px;
+  padding: 0;
+  border: 1px solid #444;
+  background: #333;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.photo-thumbnails button.selected {
+  border: 2px solid #ff7300;
+}
+
+.photo-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-thumbnails button span {
+  color: #aaa;
+  font-size: 10px;
+}
+
+.car-info {
+  padding: 17px;
+}
+
+.car-brand {
+  color: #ff7300;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.car-info h3 {
+  font-size: 18px;
+  margin: 8px 0 12px;
+}
+
+.car-price {
+  color: #ff7300;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.car-price-label {
+  color: #999;
+  font-size: 11px;
+  margin: 3px 0 14px;
+}
+
+.car-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-top: 1px solid #333;
+  padding-top: 13px;
+}
+
+.car-spec {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.car-spec strong {
+  display: block;
+  color: white;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.car-type {
+  display: inline-block;
+  background: #302014;
+  color: #ff9a45;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+.car-quote {
+  display: block;
+  text-align: center;
+  background: #ff7300;
+  color: white;
+  padding: 11px;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-top: 16px;
+  font-weight: bold;
+}
+
+.car-quote:hover {
+  background: #db6200;
+}
+
+.no-cars {
+  text-align: center;
+  color: #aaa;
+  padding: 40px;
+  grid-column: 1 / -1;
+}
+
+@media(max-width: 900px) {
+  .car-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .car-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .car-tools input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media(max-width: 550px) {
+  .car-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .car-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .car-tools input {
+    grid-column: auto;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">
-            <img src="images/logo.jpg" class="lg" alt="Lion-BD23 Logo">
-            <span>Lion-BD23</span>
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">
+    <img src="images/logo.jpg" class="lg" alt="Lion-BD23 Logo">
+    <span>Lion-BD23</span>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false">
+    ☰
+  </button>
+
+  <ul id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="motorcycles.html">Motorcycles</a></li>
+    <li><a href="cars.html" aria-current="page">Cars</a></li>
+    <li><a href="electric.html">Electric</a></li>
+    <li><a href="shipping.html">Shipping</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>Premium Cars for Africa</h1>
+    <p>
+      Discover reliable sedans, SUVs, pickups and modern vehicles
+      sourced from China and delivered safely to Rwanda.
+    </p>
+    <a href="contact.html" class="btn">Request a Quote</a>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+  <h2>Explore Our Vehicles</h2>
+
+  <div class="category-grid">
+    <div class="category-card">
+      <h3>Luxury Cars</h3>
+      <p>Premium sedans and executive vehicles.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>SUVs</h3>
+      <p>Comfortable vehicles for families and adventure.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>Electric Vehicles</h3>
+      <p>Modern electric vehicle technology.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>Pickups</h3>
+      <p>Practical vehicles for work and business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXISTING FEATURED CARS - PRESERVED -->
+<section class="products">
+  <h2>Featured Cars</h2>
+
+  <div class="product-grid">
+
+    <div class="card">
+      <img src="images/car1.jpg" alt="BYD Seal electric sedan">
+      <h3>BYD Seal</h3>
+      <p>Modern electric sedan.</p>
+      <a href="contact.html?vehicle=BYD%20Seal" class="btn">Request Details</a>
+    </div>
+
+    <div class="card">
+      <img src="images/car2.jpg" alt="Geely Coolray SUV">
+      <h3>Geely Coolray</h3>
+      <p>Stylish and comfortable SUV.</p>
+      <a href="contact.html?vehicle=Geely%20Coolray" class="btn">Request Details</a>
+    </div>
+
+    <div class="card">
+      <img src="images/car3.jpg" alt="Chery Tiggo 8 SUV">
+      <h3>Chery Tiggo 8</h3>
+      <p>Spacious family SUV.</p>
+      <a href="contact.html?vehicle=Chery%20Tiggo%208" class="btn">Request Details</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEW CAR CATALOGUE -->
+<section class="car-catalogue">
+
+  <div class="catalogue-heading">
+    <h2>Explore Our <span>Car Collection</span></h2>
+    <p>
+      Browse 100 additional vehicle models suitable for African roads,
+      families, businesses and everyday transport.
+    </p>
+  </div>
+
+  <div class="price-note">
+    <strong>Reference prices in USD:</strong>
+    These are illustrative planning estimates, not confirmed supplier
+    quotations. Actual prices depend on vehicle year, condition, trim,
+    mileage and supplier. Shipping, insurance, customs and Rwanda import
+    charges are not included.
+  </div>
+
+  <div class="car-tools">
+    <input type="search" id="carSearch"
+           placeholder="Search car model or brand..."
+           oninput="filterCars()">
+
+    <select id="carType" onchange="filterCars()">
+      <option value="All">All Vehicle Types</option>
+      <option value="SUV">SUV</option>
+      <option value="Sedan">Sedan</option>
+      <option value="Pickup">Pickup</option>
+      <option value="Hatchback">Hatchback</option>
+      <option value="MPV">MPV / Minivan</option>
+      <option value="Electric">Electric</option>
+    </select>
+
+    <select id="carBrand" onchange="filterCars()">
+      <option value="All">All Brands</option>
+    </select>
+  </div>
+
+  <p class="car-count" id="carCount"></p>
+
+  <div class="car-grid" id="carGrid"></div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2027 Lion-BD23 Auto Dealership. All Rights Reserved.</p>
+</footer>
+
+<script>
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+  navLinks.classList.toggle("active");
+
+  const expanded = navLinks.classList.contains("active");
+  menuToggle.setAttribute("aria-expanded", expanded);
+});
+
+
+// 100 ADDITIONAL VEHICLES
+// [Brand, Model, Type, Fuel, Reference Price USD]
+
+const cars = [
+
+  // TOYOTA
+  ["Toyota","Land Cruiser Prado","SUV","Petrol",32000],
+  ["Toyota","Land Cruiser 200","SUV","Diesel",42000],
+  ["Toyota","Land Cruiser 300","SUV","Diesel",65000],
+  ["Toyota","Fortuner","SUV","Diesel",28000],
+  ["Toyota","RAV4","SUV","Petrol",21000],
+  ["Toyota","Hilux","Pickup","Diesel",22000],
+  ["Toyota","Hilux Revo","Pickup","Diesel",25000],
+  ["Toyota","Corolla","Sedan","Petrol",13000],
+  ["Toyota","Camry","Sedan","Petrol",19000],
+  ["Toyota","Yaris","Hatchback","Petrol",9500],
+
+  // NISSAN
+  ["Nissan","Patrol","SUV","Petrol",42000],
+  ["Nissan","X-Trail","SUV","Petrol",18000],
+  ["Nissan","Navara","Pickup","Diesel",22000],
+  ["Nissan","Qashqai","SUV","Petrol",16000],
+  ["Nissan","Terra","SUV","Diesel",26000],
+  ["Nissan","Sunny","Sedan","Petrol",9500],
+  ["Nissan","Altima","Sedan","Petrol",16000],
+  ["Nissan","Juke","SUV","Petrol",11000],
+  ["Nissan","Note","Hatchback","Petrol",8000],
+  ["Nissan","Pathfinder","SUV","Petrol",25000],
+
+  // MITSUBISHI
+  ["Mitsubishi","Pajero","SUV","Diesel",22000],
+  ["Mitsubishi","Pajero Sport","SUV","Diesel",27000],
+  ["Mitsubishi","L200","Pickup","Diesel",21000],
+  ["Mitsubishi","Triton","Pickup","Diesel",23000],
+  ["Mitsubishi","Outlander","SUV","Petrol",17000],
+  ["Mitsubishi","ASX","SUV","Petrol",13000],
+  ["Mitsubishi","Xpander","MPV","Petrol",14000],
+  ["Mitsubishi","Lancer","Sedan","Petrol",9000],
+  ["Mitsubishi","Eclipse Cross","SUV","Petrol",16000],
+  ["Mitsubishi","Attrage","Sedan","Petrol",8500],
+
+  // HONDA
+  ["Honda","CR-V","SUV","Petrol",19000],
+  ["Honda","HR-V","SUV","Petrol",15000],
+  ["Honda","Vezel","SUV","Petrol",14000],
+  ["Honda","Pilot","SUV","Petrol",26000],
+  ["Honda","BR-V","SUV","Petrol",13000],
+  ["Honda","Civic","Sedan","Petrol",14000],
+  ["Honda","Accord","Sedan","Petrol",19000],
+  ["Honda","Fit","Hatchback","Petrol",8500],
+  ["Honda","City","Sedan","Petrol",10500],
+  ["Honda","Odyssey","MPV","Petrol",18000],
+
+  // HYUNDAI
+  ["Hyundai","Tucson","SUV","Petrol",18000],
+  ["Hyundai","Santa Fe","SUV","Diesel",24000],
+  ["Hyundai","Creta","SUV","Petrol",14500],
+  ["Hyundai","Palisade","SUV","Diesel",32000],
+  ["Hyundai","Venue","SUV","Petrol",11500],
+  ["Hyundai","Elantra","Sedan","Petrol",11500],
+  ["Hyundai","Sonata","Sedan","Petrol",16000],
+  ["Hyundai","Accent","Sedan","Petrol",8500],
+  ["Hyundai","Grand i10","Hatchback","Petrol",7500],
+  ["Hyundai","Staria","MPV","Diesel",26000],
+
+  // KIA
+  ["Kia","Sportage","SUV","Petrol",18000],
+  ["Kia","Sorento","SUV","Diesel",24000],
+  ["Kia","Seltos","SUV","Petrol",14500],
+  ["Kia","Sonet","SUV","Petrol",11000],
+  ["Kia","Telluride","SUV","Petrol",30000],
+  ["Kia","Carnival","MPV","Diesel",25000],
+  ["Kia","Cerato","Sedan","Petrol",11000],
+  ["Kia","K5","Sedan","Petrol",16000],
+  ["Kia","Rio","Hatchback","Petrol",8500],
+  ["Kia","Picanto","Hatchback","Petrol",7000],
+
+  // MAZDA
+  ["Mazda","CX-5","SUV","Petrol",17500],
+  ["Mazda","CX-3","SUV","Petrol",13500],
+  ["Mazda","CX-9","SUV","Petrol",23000],
+  ["Mazda","CX-30","SUV","Petrol",16000],
+  ["Mazda","BT-50","Pickup","Diesel",23000],
+  ["Mazda","Mazda 3","Sedan","Petrol",12000],
+  ["Mazda","Mazda 6","Sedan","Petrol",16000],
+  ["Mazda","Demio","Hatchback","Petrol",7500],
+  ["Mazda","Premacy","MPV","Petrol",8500],
+  ["Mazda","CX-60","SUV","Diesel",29000],
+
+  // FORD
+  ["Ford","Ranger","Pickup","Diesel",25000],
+  ["Ford","Everest","SUV","Diesel",30000],
+  ["Ford","Explorer","SUV","Petrol",27000],
+  ["Ford","EcoSport","SUV","Petrol",10500],
+  ["Ford","Escape","SUV","Petrol",15000],
+  ["Ford","Edge","SUV","Petrol",19000],
+  ["Ford","F-150","Pickup","Petrol",35000],
+  ["Ford","Territory","SUV","Petrol",17000],
+  ["Ford","Focus","Hatchback","Petrol",9500],
+  ["Ford","Fusion","Sedan","Petrol",13000],
+
+  // MERCEDES-BENZ
+  ["Mercedes-Benz","C-Class","Sedan","Petrol",22000],
+  ["Mercedes-Benz","E-Class","Sedan","Petrol",29000],
+  ["Mercedes-Benz","S-Class","Sedan","Petrol",55000],
+  ["Mercedes-Benz","GLC","SUV","Petrol",32000],
+  ["Mercedes-Benz","GLE","SUV","Diesel",42000],
+  ["Mercedes-Benz","GLA","SUV","Petrol",25000],
+  ["Mercedes-Benz","GLS","SUV","Petrol",55000],
+  ["Mercedes-Benz","V-Class","MPV","Diesel",35000],
+  ["Mercedes-Benz","GLB","SUV","Petrol",28000],
+  ["Mercedes-Benz","A-Class","Hatchback","Petrol",20000],
+
+  // CHINESE BRANDS
+  ["BYD","Song Plus","SUV","Hybrid",19000],
+  ["BYD","Yuan Plus","SUV","Electric",17000],
+  ["BYD","Qin Plus","Sedan","Hybrid",14000],
+  ["BYD","Han","Sedan","Electric",26000],
+  ["BYD","Tang","SUV","Electric",29000],
+  ["BYD","Dolphin","Hatchback","Electric",13000],
+  ["Geely","Coolray","SUV","Petrol",14000],
+  ["Geely","Monjaro","SUV","Petrol",23000],
+  ["Geely","Emgrand","Sedan","Petrol",10500],
+  ["Chery","Tiggo 7 Pro","SUV","Petrol",16000]
+
+];
+
+
+// GENERATE BRAND FILTER
+const carGrid = document.getElementById("carGrid");
+const carCount = document.getElementById("carCount");
+const brandSelect = document.getElementById("carBrand");
+
+const brands = [...new Set(cars.map(car => car[0]))];
+
+brands.forEach(brand => {
+  const option = document.createElement("option");
+  option.value = brand;
+  option.textContent = brand;
+  brandSelect.appendChild(option);
+});
+
+
+// CREATE A SAFE FOLDER NAME FOR EACH VEHICLE
+function carSlug(brand, model) {
+  return (brand + "-" + model)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+
+// SIX-IMAGE VEHICLE GALLERY
+function createGallery(brand, model) {
+  const folder = "images/cars/" + carSlug(brand, model);
+
+  const gallery = document.createElement("div");
+  gallery.className = "car-gallery";
+
+  const main = document.createElement("div");
+  main.className = "car-main-photo";
+
+  const mainImage = document.createElement("img");
+  mainImage.alt = brand + " " + model + " vehicle photo 1";
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "photo-placeholder";
+  placeholder.textContent = "Add vehicle photos to its image folder";
+
+  function setPhoto(number, selectedButton) {
+    mainImage.style.display = "block";
+    placeholder.style.display = "none";
+    mainImage.src = folder + "/" + number + ".jpg";
+    mainImage.alt = brand + " " + model + " photo " + number;
+
+    mainImage.onerror = function () {
+      mainImage.style.display = "none";
+      placeholder.style.display = "flex";
+      placeholder.textContent =
+        "Photo " + number + " not added yet";
+    };
+
+    gallery.querySelectorAll(".photo-thumbnails button")
+      .forEach(button => button.classList.remove("selected"));
+
+    if (selectedButton) {
+      selectedButton.classList.add("selected");
+    }
+  }
+
+  main.appendChild(mainImage);
+  main.appendChild(placeholder);
+  gallery.appendChild(main);
+
+  const thumbnails = document.createElement("div");
+  thumbnails.className = "photo-thumbnails";
+
+  const labels = ["Front", "Rear", "Side", "Interior", "Dashboard", "Engine"];
+
+  for (let i = 1; i <= 6; i++) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.title = labels[i - 1];
+    button.setAttribute("aria-label", labels[i - 1] + " photo");
+
+    const thumb = document.createElement("img");
+    thumb.src = folder + "/" + i + ".jpg";
+    thumb.alt = labels[i - 1];
+
+    thumb.onerror = function () {
+      thumb.style.display = "none";
+      button.innerHTML = "<span>" + i + "</span>";
+    };
+
+    button.appendChild(thumb);
+
+    button.addEventListener("click", function () {
+      setPhoto(i, button);
+    });
+
+    thumbnails.appendChild(button);
+
+    if (i === 1) {
+      button.classList.add("selected");
+    }
+  }
+
+  gallery.appendChild(thumbnails);
+  setPhoto(1, thumbnails.children[0]);
+
+  return gallery;
+}
+
+
+// DISPLAY VEHICLE CARDS
+function displayCars(list) {
+  carGrid.innerHTML = "";
+
+  carCount.textContent =
+    "Showing " + list.length + " additional cars out of " + cars.length;
+
+  if (list.length === 0) {
+    carGrid.innerHTML =
+      '<p class="no-cars">No cars found. Try another search.</p>';
+    return;
+  }
+
+  list.forEach(car => {
+    const [brand, model, type, fuel, price] = car;
+
+    const card = document.createElement("article");
+    card.className = "car-item";
+
+    card.appendChild(createGallery(brand, model));
+
+    const info = document.createElement("div");
+    info.className = "car-info";
+
+    info.innerHTML = `
+      <div class="car-brand">${brand}</div>
+      <h3>${model}</h3>
+
+      <div class="car-price">
+        $${price.toLocaleString("en-US")}
+      </div>
+
+      <div class="car-price-label">
+        Illustrative reference price · USD
+      </div>
+
+      <div class="car-specs">
+        <div class="car-spec">
+          Vehicle type
+          <strong>${type}</strong>
         </div>
 
-        <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-            ☰
-        </button>
-
-        <ul id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="motorcycles.html">Motorcycles</a></li>
-            <li><a href="cars.html" aria-current="page">Cars</a></li>
-            <li><a href="electric.html">Electric</a></li>
-            <li><a href="shipping.html">Shipping</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-text">
-            <h1>Premium Cars from China</h1>
-
-            <p>
-                Discover luxury cars, SUVs and modern vehicles
-                sourced from China and delivered safely to Rwanda.
-            </p>
-
-            <a href="contact.html" class="btn">Request a Quote</a>
+        <div class="car-spec">
+          Fuel type
+          <strong>${fuel}</strong>
         </div>
-    </section>
+      </div>
 
-    <!-- Categories -->
-    <section class="categories">
-        <h2>Explore Our Vehicles</h2>
+      <span class="car-type">${type}</span>
 
-        <div class="category-grid">
+      <a class="car-quote"
+         href="contact.html?vehicle=${encodeURIComponent(brand + " " + model)}">
+        Request a Quote
+      </a>
+    `;
 
-            <div class="category-card">
-                <h3>Luxury Cars</h3>
-                <p>Premium sedans and executive vehicles.</p>
-            </div>
+    card.appendChild(info);
+    carGrid.appendChild(card);
+  });
+}
 
-            <div class="category-card">
-                <h3>SUVs</h3>
-                <p>Powerful vehicles for families and adventure.</p>
-            </div>
 
-            <div class="category-card">
-                <h3>Electric Vehicles</h3>
-                <p>Modern electric vehicle technology from China.</p>
-            </div>
+// SEARCH AND FILTER
+function filterCars() {
+  const search = document.getElementById("carSearch")
+    .value.toLowerCase().trim();
 
-            <div class="category-card">
-                <h3>Commercial Vehicles</h3>
-                <p>Reliable vehicles for your business needs.</p>
-            </div>
+  const type = document.getElementById("carType").value;
+  const brand = document.getElementById("carBrand").value;
 
-        </div>
-    </section>
+  const filtered = cars.filter(car => {
+    const matchesSearch =
+      car[0].toLowerCase().includes(search) ||
+      car[1].toLowerCase().includes(search);
 
-    <!-- Featured Cars -->
-    <section class="products">
-        <h2>Featured Cars</h2>
+    const matchesType = type === "All" || car[2] === type;
+    const matchesBrand = brand === "All" || car[0] === brand;
 
-        <div class="product-grid">
+    return matchesSearch && matchesType && matchesBrand;
+  });
 
-            <div class="card">
-                <img src="images/car1.jpg" alt="BYD Seal electric sedan">
-                <h3>BYD Seal</h3>
-                <p>Modern electric sedan.</p>
-                <a href="contact.html" class="btn">Request Details</a>
-            </div>
+  displayCars(filtered);
+}
 
-            <div class="card">
-                <img src="images/car2.jpg" alt="Geely Coolray SUV">
-                <h3>Geely Coolray</h3>
-                <p>Stylish and comfortable SUV.</p>
-                <a href="contact.html" class="btn">Request Details</a>
-            </div>
 
-            <div class="card">
-                <img src="images/car3.jpg" alt="Chery Tiggo 8 SUV">
-                <h3>Chery Tiggo 8</h3>
-                <p>Spacious family SUV.</p>
-                <a href="contact.html" class="btn">Request Details</a>
-            </div>
+// START
+displayCars(cars);
 
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2027 Lion-BD23 Auto Dealership. All Rights Reserved.</p>
-    </footer>
-
-    <!-- Mobile Menu -->
-    <script>
-        const menuToggle = document.getElementById("menuToggle");
-        const navLinks = document.getElementById("navLinks");
-
-        menuToggle.addEventListener("click", function () {
-            navLinks.classList.toggle("active");
-
-            const isExpanded = navLinks.classList.contains("active");
-            menuToggle.setAttribute("aria-expanded", isExpanded);
-        });
-    </script>
+</script>
 
 </body>
 </html>
