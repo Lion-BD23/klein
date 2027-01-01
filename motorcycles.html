@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Motorcycles | LION BD23</title>
+  <title>Motorcycles | BD23 LION Co Ltd</title>
   <link rel="stylesheet" href="style.css">
 
   <style>
@@ -94,16 +94,83 @@
       border-color: #ff7300;
     }
 
-    .bike-photo {
-      height: 175px;
-      background: #222;
-      display: flex;
+    /* MOTORCYCLE IMAGE GALLERY */
+
+    .bike-gallery {
+      padding: 12px 12px 0;
+      background: #202020;
+    }
+
+    .bike-main-photo {
+      position: relative;
+      height: 190px;
+      background: #292929;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .bike-main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bike-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: none;
       align-items: center;
       justify-content: center;
       color: #888;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 1px;
+      text-align: center;
+      padding: 10px;
     }
+
+    .bike-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .bike-thumb {
+      position: relative;
+      height: 43px;
+      min-width: 0;
+      padding: 0;
+      border: 1px solid #444;
+      border-radius: 4px;
+      background: #292929;
+      color: #aaa;
+      overflow: hidden;
+      cursor: pointer;
+      font-size: 10px;
+    }
+
+    .bike-thumb.active,
+    .bike-thumb:hover {
+      border-color: #ff7300;
+    }
+
+    .bike-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bike-thumb span {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* MOTORCYCLE DETAILS */
 
     .bike-info {
       padding: 17px;
@@ -221,8 +288,8 @@
 
   <nav>
     <div class="logo">
-      <img src="images/logo.jpg" class="lg" alt="LION BD23 Logo">
-      Lion-BD23
+      <img src="images/logo.jpg" class="lg" alt="BD23 LION Co Ltd Logo">
+      BD23 LION Co Ltd
     </div>
 
     <button class="menu-toggle" onclick="toggleMenu()">☰</button>
@@ -243,8 +310,8 @@
     <section class="motorcycle-heading">
       <h1>Premium <span>Motorcycles</span></h1>
       <p>
-        Explore 100 motorcycle models from Chinese manufacturers.
-        Find your preferred motorcycle and request a quotation from LION BD23.
+        Explore our collection of motorcycle models from Chinese manufacturers.
+        Find your preferred motorcycle and request a quotation from BD23 LION Co Ltd.
       </p>
     </section>
 
@@ -286,14 +353,16 @@
   </main>
 
   <footer>
-    <p>© 2027 LION BD23 Auto Dealership. All Rights Reserved.</p>
+    <p>© 2027 BD23 LION Co Ltd. All Rights Reserved.</p>
     <p>China to Rwanda | Your Vehicle, Our Priority.</p>
   </footer>
 
   <script>
+
     // [Brand, Model, Category, Engine CC, Reference Price USD]
 
     const motorcycles = [
+
       // QJMOTOR
       ["QJMOTOR","SRK 921","Street",921,6800],
       ["QJMOTOR","SRK 800","Street",799,5200],
@@ -423,6 +492,7 @@
       ["KAYO","AU150","Off-road",150,1400],
       ["KAYO","Fox 70","Off-road",70,650],
       ["KAYO","Fox 110","Off-road",110,850]
+
     ];
 
     const bikeGrid = document.getElementById("bikeGrid");
@@ -439,8 +509,11 @@
       brandSelect.appendChild(option);
     });
 
+    // DISPLAY MOTORCYCLES AND THEIR SIX-PICTURE GALLERIES
+
     function displayBikes(list) {
       bikeGrid.innerHTML = "";
+
       bikeCount.textContent =
         "Showing " + list.length + " motorcycles out of " +
         motorcycles.length;
@@ -457,19 +530,85 @@
         const card = document.createElement("article");
         card.className = "bike-card";
 
+        // Automatically create a folder name from brand and model.
+        // Example: CFMOTO 450SR becomes cfmoto-450sr.
+        const folderName = (brand + "-" + model)
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+        const imageFolder = `images/motorcycles/${folderName}`;
+        const mainImageId = `main-${folderName}`;
+        const placeholderId = `placeholder-${folderName}`;
+
+        // Create six thumbnail spaces automatically.
+        const galleryHTML = `
+          <div class="bike-gallery">
+
+            <div class="bike-main-photo">
+
+              <img
+                id="${mainImageId}"
+                src="${imageFolder}/1.jpg"
+                alt="${brand} ${model} motorcycle photo 1"
+                onerror="this.style.display='none'; document.getElementById('${placeholderId}').style.display='flex';"
+              >
+
+              <div
+                class="bike-photo-placeholder"
+                id="${placeholderId}"
+              >
+                ${brand} ${model} — Photos coming soon
+              </div>
+
+            </div>
+
+            <div class="bike-thumbnails">
+
+              ${[1, 2, 3, 4, 5, 6].map(number => `
+                <button
+                  type="button"
+                  class="bike-thumb ${number === 1 ? "active" : ""}"
+                  onclick="changeBikePhoto('${folderName}', ${number}, this)"
+                  aria-label="Show ${brand} ${model} photo ${number}"
+                >
+
+                  <img
+                    src="${imageFolder}/${number}.jpg"
+                    alt=""
+                    onload="this.nextElementSibling.style.display='none'"
+                    onerror="this.style.display='none'"
+                  >
+
+                  <span>${number}</span>
+
+                </button>
+              `).join("")}
+
+            </div>
+
+          </div>
+        `;
+
         card.innerHTML = `
-          <div class="bike-photo">PHOTO COMING SOON</div>
+          ${galleryHTML}
 
           <div class="bike-info">
+
             <div class="bike-brand">${brand}</div>
+
             <h3>${model}</h3>
 
             <div class="bike-price">
               $${price.toLocaleString("en-US")}
             </div>
-            <div class="bike-price-label">Reference price · USD</div>
+
+            <div class="bike-price-label">
+              Reference price · USD
+            </div>
 
             <div class="bike-specs">
+
               <div class="bike-spec">
                 Engine capacity
                 <strong>${cc} cc</strong>
@@ -489,14 +628,18 @@
                 Transmission
                 <strong>Confirm version</strong>
               </div>
+
             </div>
 
             <span class="bike-category">${category}</span>
 
-            <a class="bike-btn"
-              href="contact.html?vehicle=${encodeURIComponent(brand + " " + model)}">
+            <a
+              class="bike-btn"
+              href="contact.html?vehicle=${encodeURIComponent(brand + " " + model)}"
+            >
               Request a Quote
             </a>
+
           </div>
         `;
 
@@ -504,7 +647,44 @@
       });
     }
 
+    // CHANGE THE LARGE PHOTO WHEN A THUMBNAIL IS CLICKED.
+
+    function changeBikePhoto(folderName, photoNumber, button) {
+
+      const mainImage = document.getElementById(`main-${folderName}`);
+      const placeholder = document.getElementById(`placeholder-${folderName}`);
+
+      const imagePath =
+        `images/motorcycles/${folderName}/${photoNumber}.jpg`;
+
+      mainImage.style.display = "block";
+      placeholder.style.display = "none";
+
+      mainImage.src = imagePath;
+
+      mainImage.alt =
+        `${folderName.replace(/-/g, " ")} photo ${photoNumber}`;
+
+      mainImage.onerror = function () {
+        this.style.display = "none";
+        placeholder.textContent = "Photo coming soon";
+        placeholder.style.display = "flex";
+      };
+
+      // Highlight the selected thumbnail.
+      const gallery = button.parentElement;
+
+      gallery.querySelectorAll(".bike-thumb").forEach(thumb => {
+        thumb.classList.remove("active");
+      });
+
+      button.classList.add("active");
+    }
+
+    // SEARCH AND FILTER MOTORCYCLES.
+
     function filterBikes() {
+
       const search = document
         .getElementById("bikeSearch")
         .value.toLowerCase()
@@ -514,6 +694,7 @@
       const brand = document.getElementById("bikeBrand").value;
 
       const filtered = motorcycles.filter(bike => {
+
         const matchesSearch =
           bike[0].toLowerCase().includes(search) ||
           bike[1].toLowerCase().includes(search);
@@ -530,11 +711,16 @@
       displayBikes(filtered);
     }
 
+    // MOBILE MENU.
+
     function toggleMenu() {
       document.getElementById("nav-links").classList.toggle("active");
     }
 
+    // SHOW ALL MOTORCYCLES WHEN THE PAGE OPENS.
+
     displayBikes(motorcycles);
+
   </script>
 
 </body>
